@@ -63,7 +63,51 @@ export const audioCatalog: AudioTrackRecord[] = [
     coverUrl: 'https://nianikids.com/wp-content/uploads/2026/11/03_Nelawal_Sama_Nene.jpg',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
     notes: 'Piste et paroles Wolof validées par le responsable du projet Niani Kids ; droits de diffusion confirmés.'
+  },,
+  {
+    "contentId": "song-happy-new-year-2027",
+    "attachmentId": 896,
+    "durationSeconds": 108,
+    "sourceUrl": "https://nianikids.com/wp-content/uploads/2026/11/Happy-New-Year-2027.wav",
+    "assetPath": "https://nianikids.com/wp-content/uploads/2026/11/Happy-New-Year-2027.wav",
+    "reviewStatus": "approved",
+    "languageReviewed": true,
+    "rightsConfirmed": true,
+    "notes": "Master WAV 48 kHz / 16 bits / stéréo, paroles et version validées par le responsable Niani Kids."
   },
+  {
+    "contentId": "song-joyeux-anniversaire",
+    "attachmentId": 895,
+    "durationSeconds": 124,
+    "sourceUrl": "https://nianikids.com/wp-content/uploads/2026/11/Joyeux-anniversaire-.wav",
+    "assetPath": "https://nianikids.com/wp-content/uploads/2026/11/Joyeux-anniversaire-.wav",
+    "reviewStatus": "approved",
+    "languageReviewed": true,
+    "rightsConfirmed": true,
+    "notes": "Master WAV 48 kHz / 16 bits / stéréo, paroles et version validées par le responsable Niani Kids."
+  },
+  {
+    "contentId": "song-alhamdoulilah-merci-vie",
+    "attachmentId": 894,
+    "durationSeconds": 135,
+    "sourceUrl": "https://nianikids.com/wp-content/uploads/2026/11/Alhamdoulilah-merci-pour-la-vie.wav",
+    "assetPath": "https://nianikids.com/wp-content/uploads/2026/11/Alhamdoulilah-merci-pour-la-vie.wav",
+    "reviewStatus": "approved",
+    "languageReviewed": true,
+    "rightsConfirmed": true,
+    "notes": "Master WAV 48 kHz / 16 bits / stéréo, paroles et version validées par le responsable Niani Kids."
+  },
+  {
+    "contentId": "song-bismillah-on-commence",
+    "attachmentId": 893,
+    "durationSeconds": 131,
+    "sourceUrl": "https://nianikids.com/wp-content/uploads/2026/11/Bismillah-on-commence-.wav",
+    "assetPath": "https://nianikids.com/wp-content/uploads/2026/11/Bismillah-on-commence-.wav",
+    "reviewStatus": "approved",
+    "languageReviewed": true,
+    "rightsConfirmed": true,
+    "notes": "Master WAV 48 kHz / 16 bits / stéréo, paroles et version validées par le responsable Niani Kids."
+  }
 ];
 const yaayeTrack = audioCatalog.find((track) => track.contentId === 'song-yaaye-sama-yaay');
 if (yaayeTrack) yaayeTrack.alternateSources = [{
