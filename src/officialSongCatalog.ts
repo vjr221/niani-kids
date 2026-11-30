@@ -341,5 +341,57 @@ export const officialSongs: ContentItem[] = [
     "lyrics": "[Intro]\n[soft kora, humming]\n\n[Chorus]\nNelawal, nelawal, sama néné\nNdank-ndank, la nuit est douce\nBobo veille, les étoiles aussi\nFanaan ak jamm, néné touti\n\n[Verse 1]\nLa lune se pose sur le baobab\nLe vent s'endort dans les feuilles\nSamba bâille, Awa sourit\nTout le village fait doucement dodo\n\n[Chorus]\nNelawal, nelawal, sama néné\nNdank-ndank, la nuit est douce\nBobo veille, les étoiles aussi\nFanaan ak jamm, néné touti\n\n[Verse 2]\nLes petites étoiles clignent des yeux\nUne, deux, trois, elles s'éteignent\nFerme tes yeux, ferme tes mains\nNdey est là, tout près de toi\n\n[Bridge - whispered]\nSama xol, sama néné\nJamm ak jamm, nelawal\nBeg naa la, néné touti\n\n[Verse 3]\nLes rêves arrivent sur le dos du vent\nIls portent des fleurs de baobab\nTu voles au-dessus du fleuve\nEt le matin te sourit déjà\n\n[Final Chorus - very soft, whispered]\nNelawal, nelawal, sama néné\nNdank-ndank… ndank-ndank…\nFanaan ak jamm\n\n[Outro]\n[instrumental, kora fades out]",
     "imageUrl": "https://nianikids.com/wp-content/uploads/2026/11/file_0000000009bc8210a6dda9ea89fcfcc5-1024x576.png",
     "wolofLyrics": "Nelawal, nelawal, sama néné\nFanaan ak jamm, néné touti\nSama xol, sama néné\nJamm ak jamm, nelawal\nBeg naa la, néné touti"
+  },
+  {
+    "id": "song-happy-new-year-2027",
+    "title": "Happy New Year 2027",
+    "subtitle": "Une chanson festive en français, wolof et anglais pour célébrer la nouvelle année avec toute la famille.",
+    "category": "Comptines",
+    "emoji": "🎉",
+    "duration": "À confirmer",
+    "language": "FR + WO",
+    "featured": true,
+    "ageBand": "3–4 ans",
+    "lyrics": "INTRO\nHey hey ! Bonne année !\nNuyoo, nuyoo !\nHappy New Year!\nAt mou bees ! At mou bees !\n\nCOUPLET 1\nUne nouvelle année commence,\nPleine de joie et d'espérance.\nOn se retrouve, on sourit,\nOn chante ensemble aujourd'hui.\nLes lumières brillent dans la nuit,\nNos petits cœurs sont réunis.\n\nPRÉ-REFRAIN\nMain dans la main, viens avec moi,\nUne belle année commence pour toi !\n\nREFRAIN\nBonne année ! Bonne année !\nHappy New Year, let's celebrate !\nAt mou bees ! At mou bees !\nJàmm ak mbégté dans nos vies !\nBonne année ! Bonne année !\nQue le bonheur vienne danser !\nHappy New Year, tous ensemble,\nNiani Kids, on chante et on danse !\n\nCOUPLET 2\nSamba chante, Awa sourit,\nBobo danse, Baobab aussi.\nPour les enfants et les parents,\nNous souhaitons de beaux moments.\nDes rêves, des jeux, de l'amitié,\nTant de bonheur à partager.\n\nPONT\nOne, two, three ! Are you ready?\nYes, yes, yes!\nUn, deux, trois ! Tape des mains !\nÑu bokk, tous ensemble, viens !\n\nREFRAIN FINAL\nBonne année ! Bonne année !\nHappy New Year, let's celebrate !\nAt mou bees ! At mou bees !\nJàmm ak mbégté dans nos vies !\nBonne année ! Bonne année !\nQue le bonheur vienne danser !\nHappy New Year, tous ensemble,\nNiani Kids, on chante et on danse !\n\nOUTRO\nHappy New Year !\nAt mou bees !\nJàmm rekk !\nNiani Kids !",
+    "wolofLyrics": "Nuyoo, nuyoo !\nAt mou bees ! At mou bees !\nJàmm ak mbégté dans nos vies !\nÑu bokk, tous ensemble, viens !\nJàmm rekk !"
+  },
+  {
+    "id": "song-joyeux-anniversaire",
+    "title": "Joyeux anniversaire !",
+    "subtitle": "Une chanson d'anniversaire festive pour chanter, danser et célébrer en famille avec Niani Kids.",
+    "category": "Comptines",
+    "emoji": "🎂",
+    "duration": "À confirmer",
+    "language": "FR + WO",
+    "featured": true,
+    "ageBand": "3–4 ans",
+    "lyrics": "INTRO – Voix féminine et enfants\nHé hé ! Aujourd'hui c'est la fête !\nQui fête son anniversaire ?\nC'est toi ! C'est toi !\nHappy birthday to you !\nLes amis sont réunis,\nOn chante tous avec envie.\nBés bu dellu si moo neex !\nAujourd'hui, c'est jour de fête !\n\nPRÉ-REFRAIN – Chœurs\nRegarde les bougies qui brillent,\nYaaye sourit, Papa applaudit.\nFerme les yeux, fais un souhait,\nTout le monde est prêt !\n\nREFRAIN – Très festif, chœurs d'enfants\nJoyeux anniversaire !\nHappy birthday to you !\nBés bu dellu si moo neex !\nOn chante tous pour toi !\nJoyeux anniversaire !\nHappy birthday to you !\nGâteau bii am na chocolat !\nYoupi ! Youpi ! C'est la fête !\n\nCOUPLET 2\nAwa danse avec entrain.\nBobo apporte le gâteau,\nBaobab chante encore plus haut !\nYaaye sourit, Papa est là,\nToute la famille chante avec toi.\nDes bisous et des câlins,\nDu bonheur pour tous les matins !\n\nPONT – Appel et réponse\nVoix féminine : Un, deux, trois !\nEnfants : Tourne avec moi !\nVoix féminine : Gâteau bii ?\nEnfants : Am na chocolat !\nVoix féminine : Qui fête aujourd'hui ?\nEnfants : C'est toi ! C'est toi !\n\nREFRAIN FINAL\nJoyeux anniversaire !\nHappy birthday to you !\nBés bu dellu si moo neex !\nOn chante tous pour toi !\nGâteau bii am na chocolat !\nTout le monde danse avec toi !\nJoyeux anniversaire !\nNiani Kids chante pour toi !\n\nOUTRO – Voix féminine douce\nHappy birthday to you !\nJoyeux anniversaire !\nGoude faan ak weer !\nNiani Kids !",
+    "wolofLyrics": "Bés bu dellu si moo neex !\nGâteau bii am na chocolat !\nAm na chocolat !\nGoude faan ak weer !"
+  },
+  {
+    "id": "song-alhamdoulilah-merci-vie",
+    "title": "Alhamdoulilah, merci pour la vie",
+    "subtitle": "Une comptine douce pour dire merci pour la vie, la famille et les petits bonheurs du quotidien.",
+    "category": "Comptines",
+    "emoji": "🤲🏿",
+    "duration": "À confirmer",
+    "language": "FR + WO",
+    "featured": false,
+    "ageBand": "3–4 ans",
+    "lyrics": "INTRO – Voix féminine douce et chœurs d'enfants\nAlhamdoulilah...\nMerci pour la vie !\nAlhamdoulilah...\nChaque jour est un cadeau !\n\nCOUPLET 1 – Voix féminine\nQuand le soleil vient briller,\nJe me réveille pour remercier.\nMerci pour sama Yaaye chérie,\nMerci pour Papa dans ma vie.\nMerci pour l'eau, merci pour le pain,\nPour les sourires de chaque matin.\n\nREFRAIN – Chœurs d'enfants chaleureux\nAlhamdoulilah, Alhamdoulilah,\nMerci pour tout, merci pour la vie !\nAlhamdoulilah, Alhamdoulilah,\nJërëjëf, merci pour aujourd'hui !\nAlhamdoulilah, Alhamdoulilah,\nPour ma famille et mes amis !\n\nCOUPLET 2 – Voix féminine\nMerci pour les fleurs du jardin,\nPour les oiseaux et les petits chemins.\nMerci pour la pluie et le soleil,\nPour les beaux jours à mon réveil.\nSama Yaaye, sama Papa,\nJe suis heureux d'être avec vous là.\n\nPONT – Appel et réponse\nVoix féminine : Qui nous donne la vie ?\nChœurs : Alhamdoulilah !\nVoix féminine : Qui nous donne le bonheur ?\nChœurs : Alhamdoulilah !\nTous : Merci, merci, jërëjëf !\n\nREFRAIN FINAL – Tous ensemble\nAlhamdoulilah, Alhamdoulilah,\nMerci pour tout, merci pour la vie !\nAlhamdoulilah, Alhamdoulilah,\nJërëjëf pour chaque jour béni !\n\nOUTRO – Voix féminine douce\nAlhamdoulilah...\nJërëjëf...\nMerci pour la vie !",
+    "wolofLyrics": "Alhamdoulilah\nJërëjëf, merci pour aujourd’hui !\nSama Yaaye, sama Papa\nJërëjëf pour chaque jour béni !"
+  },
+  {
+    "id": "song-bismillah-on-commence",
+    "title": "Bismillah, on commence !",
+    "subtitle": "Une chanson joyeuse pour accompagner les gestes du quotidien et commencer avec Bismillah, le sourire et la confiance.",
+    "category": "Comptines",
+    "emoji": "🌟",
+    "duration": "À confirmer",
+    "language": "FR + WO",
+    "featured": false,
+    "ageBand": "3–4 ans",
+    "lyrics": "INTRO – Voix féminine et chœurs d'enfants\nBismillah ! Bismillah !\nOn commence avec le sourire !\nBismillah ! Bismillah !\nUne belle journée va s'ouvrir !\n\nCOUPLET 1 – Voix féminine\nQuand je me lève le matin,\nJe dis Bismillah, tout va bien.\nAvant de manger mon repas,\nJe pense à dire Bismillah.\n\nJe mets mes chaussures, je suis prêt,\nPour apprendre et pour jouer.\nAvec douceur et avec joie,\nJe commence chaque fois !\n\nPRÉ-REFRAIN\nUn petit mot, un grand bonheur,\nJe le prononce avec mon cœur.\nAllez les amis, dites avec moi !\n\nREFRAIN – Chœurs d'enfants\nBismillah ! Bismillah !\nAvant de commencer !\nBismillah ! Bismillah !\nAvec joie et gaieté !\n\nQuand je mange, quand je joue,\nQuand je découvre quelque chose,\nBismillah ! Bismillah !\nC'est parti, on ose !\n\nCOUPLET 2 – Voix féminine\nSamba prépare son dessin,\nAwa prend ses crayons en main.\nBobo veut construire un château,\nBaobab les encourage bientôt !\n\nAvant d'apprendre, avant d'essayer,\nOn dit Bismillah pour commencer.\nEt si parfois je me trompe,\nJe recommence et je progresse !\n\nPONT – Appel et réponse\nVoix féminine : Avant de manger ?\nChœurs : Bismillah !\nVoix féminine : Avant d'apprendre ?\nChœurs : Bismillah !\nVoix féminine : Avant de jouer ?\nChœurs : Bismillah !\nTous : Ñu ngi tàmbali ! On y va !\n\nREFRAIN FINAL – Tous ensemble\nBismillah ! Bismillah !\nAvant de commencer !\nBismillah ! Bismillah !\nAvec joie et gaieté !\n\nChaque jour est un cadeau,\nChaque effort nous fait grandir.\nBismillah ! Bismillah !\nNiani Kids, on va réussir !\n\nOUTRO – Voix féminine douce et chœurs\nBismillah !\nÑu ngi tàmbali !\nOn commence avec le sourire !\nNiani Kids !",
+    "wolofLyrics": "Bismillah !\nÑu ngi tàmbali !\nBismillah pour commencer !"
   }
 ];
