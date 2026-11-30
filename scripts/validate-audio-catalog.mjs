@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 
 const audioSource = readFileSync(new URL('../src/audioCatalog.ts', import.meta.url), 'utf8');
 const approvedHelpers = [...audioSource.matchAll(/approved\('([^']+)'/g)].map((m) => m[1]);
-const explicitRecords = [...audioSource.matchAll(/\\{\\s*[\"']?contentId[\"']?:\\s*[\"']([^\"']+)[\"'][\\s\\S]*?[\"']?reviewStatus[\"']?:\\s*[\"']([^\"']+)[\"'][\\s\\S]*?\\}/g)]\n  .map((m) => ({ id:m[1], status:m[2] }));
+const explicitRecords = [...audioSource.matchAll(/\{\s*["']?contentId["']?:\s*["']([^"']+)["'][\s\S]*?["']?reviewStatus["']?:\s*["']([^"']+)["'][\s\S]*?\}/g)]
+  .map((m) => ({ id:m[1], status:m[2] }));
 const approved = [...approvedHelpers, ...explicitRecords.filter((record) => record.status === 'approved').map((record) => record.id)];
 const pending = explicitRecords.filter((record) => record.status !== 'approved').map((record) => record.id);
 const ids = [...approvedHelpers, ...explicitRecords.map((record) => record.id)];
