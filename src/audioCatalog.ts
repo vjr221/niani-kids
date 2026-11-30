@@ -107,7 +107,18 @@ export const audioCatalog: AudioTrackRecord[] = [
     "languageReviewed": true,
     "rightsConfirmed": true,
     "notes": "Master WAV 48 kHz / 16 bits / stéréo, paroles et version validées par le responsable Niani Kids."
-  }
+  },
+  {
+  "contentId": "song-la-danse-du-sabar",
+  "attachmentId": 892,
+  "durationSeconds": 176,
+  "sourceUrl": "https://nianikids.com/wp-content/uploads/2026/11/La-danse-du-Sabar.wav",
+  "assetPath": "https://nianikids.com/wp-content/uploads/2026/11/La-danse-du-Sabar.wav",
+  "reviewStatus": "approved",
+  "languageReviewed": true,
+  "rightsConfirmed": true,
+  "notes": "Master WAV version B validé définitivement par le responsable Niani Kids le 30 novembre 2026 ; paroles, langue et droits confirmés."
+}
 ];
 const yaayeTrack = audioCatalog.find((track) => track.contentId === 'song-yaaye-sama-yaay');
 if (yaayeTrack) yaayeTrack.alternateSources = [{
