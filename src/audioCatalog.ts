@@ -63,7 +63,7 @@ export const audioCatalog: AudioTrackRecord[] = [
     coverUrl: 'https://nianikids.com/wp-content/uploads/2026/11/03_Nelawal_Sama_Nene.jpg',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
     notes: 'Piste et paroles Wolof validées par le responsable du projet Niani Kids ; droits de diffusion confirmés.'
-  },,
+  },
   {
     "contentId": "song-happy-new-year-2027",
     "attachmentId": 896,
