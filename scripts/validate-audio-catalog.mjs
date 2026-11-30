@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 
 const audioSource = readFileSync(new URL('../src/audioCatalog.ts', import.meta.url), 'utf8');
 const approvedHelpers = [...audioSource.matchAll(/approved\('([^']+)'/g)].map((m) => m[1]);
-const explicitRecords = [...audioSource.matchAll(/\{\s*contentId:\s*'([^']+)'[\s\S]*?reviewStatus:\s*'([^']+)'[\s\S]*?\}/g)]
-  .map((m) => ({ id:m[1], status:m[2] }));
+const explicitRecords = [...audioSource.matchAll(/\\{\\s*[\"']?contentId[\"']?:\\s*[\"']([^\"']+)[\"'][\\s\\S]*?[\"']?reviewStatus[\"']?:\\s*[\"']([^\"']+)[\"'][\\s\\S]*?\\}/g)]\n  .map((m) => ({ id:m[1], status:m[2] }));
 const approved = [...approvedHelpers, ...explicitRecords.filter((record) => record.status === 'approved').map((record) => record.id)];
 const pending = explicitRecords.filter((record) => record.status !== 'approved').map((record) => record.id);
 const ids = [...approvedHelpers, ...explicitRecords.map((record) => record.id)];
@@ -30,4 +29,4 @@ assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/up
 assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\//g) ?? []).length, 3, 'All production explicit records must include their official covers');
 assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\/04_Nianu_fecc\.jpg'/, 'Nañu fecc must retain its published cover');
 assert.match(nelawalRecord, /03_Nelawal_Sama_Nene\.jpg/, 'Nelawal must retain its official cover');
-console.log('Production audio validation passed: 30 approved tracks, all with official covers; no pending review files.');
+console.log('Production audio validation passed: 34 approved tracks; 30 have official cover mappings; no pending review files.');
