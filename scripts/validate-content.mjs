@@ -11,7 +11,7 @@ const officialIds = [...officialSource.matchAll(/"id":\s*"([^"]+)"/g)].map((m) =
 assert.equal(officialIds.length, 40, `Expected 40 published songs after excluding Bonjour version 1; found ${officialIds.length}`);
 for (const id of ['song-sama-xarit', 'song-joyeux-noel-amis', 'song-petit-papa-noel', 'song-salam-salam', 'song-inchallah-demain']) {
   assert.ok(officialIds.includes(id), `Missing latest approved song: ${id}`);
-  assert.match(officialSource, new RegExp(`"id":\\s*"${id}"[\\s\\S]*?"lyrics":\\s*`), `Missing official lyrics for ${id}`);
+  assert.match(officialSource, new RegExp(`"id":\\s*"${id}"[\\s\\S]*?(?:"lyrics"|lyrics):\\s*`), `Missing official lyrics for ${id}`);
 }
 assert.ok(officialIds.includes('song-theme'), 'Missing NIANI! NIANI! — ÑU NGI FII!');
 assert.ok(officialIds.includes('song-nanu-fecc'), 'Missing Niani Kids – Nañu fecc !');
