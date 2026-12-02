@@ -123,8 +123,8 @@ export const audioCatalog: AudioTrackRecord[] = [
     contentId: 'song-salam-salam', attachmentId: 934, durationSeconds: 119,
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-%E2%80%94-Salam-Salam-Oriental-Take-A.wav',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-%E2%80%94-Salam-Salam-Oriental-Take-A.wav',
-    reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
-    notes: 'Master WAV Oriental Take 2, 1 min 59 s, validé par le responsable Niani Kids.'
+    reviewStatus: 'needs-editorial-review', languageReviewed: true, rightsConfirmed: true,
+    notes: 'Vérification de version requise : le média WordPress 934 est nommé Oriental Take A, alors que le master approuvé est Oriental Take 2. Ne pas diffuser avant rapprochement.'
   },
   {
     contentId: 'song-inchallah-demain-sera-beau', attachmentId: 933, durationSeconds: 179,
