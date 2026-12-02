@@ -118,7 +118,7 @@ export const audioCatalog: AudioTrackRecord[] = [
   "languageReviewed": true,
   "rightsConfirmed": true,
   "notes": "Master WAV version B validé définitivement par le responsable Niani Kids le 30 novembre 2026 ; paroles, langue et droits confirmés."
-}
+},
 
   {
     contentId: 'song-sama-xarit', attachmentId: 918, durationSeconds: 165,
