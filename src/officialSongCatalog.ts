@@ -1,5 +1,5 @@
 /**
- * Official lyrics for the 35 song pages currently published in the Niani Kids mobile catalogue.
+ * Official lyrics for the 40 song pages currently published in the Niani Kids mobile catalogue.
  * Lyrics are copied from the live WordPress records; durations remain to be checked.
  */
 import type { ContentItem } from './content';
