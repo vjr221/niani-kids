@@ -122,6 +122,7 @@ export const audioCatalog: AudioTrackRecord[] = [
 
   {
     contentId: 'song-sama-xarit', attachmentId: 918, durationSeconds: 165,
+    coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/01_Visuel_01_Presentation.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-031-%E2%80%94-Sama-xarit-mon-ami.wav',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-031-%E2%80%94-Sama-xarit-mon-ami.wav',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
@@ -129,6 +130,7 @@ export const audioCatalog: AudioTrackRecord[] = [
   },
   {
     contentId: 'song-joyeux-noel-amis', attachmentId: 919, durationSeconds: 151,
+    coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/file_00000000c5ac81f488f6848f1793344a.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-032-%E2%80%94-Joyeux-Noel-les-amis-1.wav',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-032-%E2%80%94-Joyeux-Noel-les-amis-1.wav',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
@@ -136,6 +138,7 @@ export const audioCatalog: AudioTrackRecord[] = [
   },
   {
     contentId: 'song-petit-papa-noel', attachmentId: 922, durationSeconds: 189,
+    coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/file_000000004da48243b61a6772f57a6bbd.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-033-%E2%80%94-Petit-Papa-Noel.wav',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-033-%E2%80%94-Petit-Papa-Noel.wav',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
