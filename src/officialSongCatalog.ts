@@ -1,5 +1,5 @@
 /**
- * Official lyrics for the 30 song pages currently published in the Niani Kids mobile catalogue.
+ * Official lyrics for the 35 song pages currently published in the Niani Kids mobile catalogue.
  * Lyrics are copied from the live WordPress records; durations remain to be checked.
  */
 import type { ContentItem } from './content';
@@ -406,4 +406,377 @@ export const officialSongs: ContentItem[] = [
   "ageBand": "3–4 ans",
   "lyrics": "INTRO\nHé hé ! Vous êtes prêts ?\nLes amis, levez les mains !\nTam tam tam ! Écoutez le sabar !\nÑu ngi fecc ! On va danser !\n\nCOUPLET 1\nLe tambour commence à jouer,\nTout le village vient danser.\nÀ gauche, à droite, un petit pas,\nTape des mains, suis le rythme avec moi !\nSamba saute, Awa tourne,\nBobo danse et fait la ronde.\nBaobab balance ses branches,\nQuelle belle fête, quelle ambiance !\n\nPRÉ-REFRAIN\nUn petit pas devant,\nUn petit pas derrière,\nOn bouge doucement,\nTous ensemble, c’est merveilleux !\n\nREFRAIN\nSabar, sabar, faisons la danse !\nSabar, sabar, quelle belle ambiance !\nÑu ngi fecc, ñu ngi fecc !\nTout le monde danse et se redresse !\nTape, tape dans tes mains,\nTourne, tourne, c’est si bien !\nSabar, sabar, viens avec moi !\nLa danse du Sénégal est là !\n\nCOUPLET 2\nLes tambours parlent avec le cœur,\nIls nous donnent tant de bonheur.\nLe sabar rassemble les amis,\nLes petits et les grands aussi.\nÀ Dakar comme au village,\nLa musique traverse les âges.\nOn partage notre tradition,\nAvec amour et passion !\n\nPONT – APPEL ET RÉPONSE\nVoix féminine : Les mains en haut !\nChœurs : Hé hé !\nVoix féminine : Les mains en bas !\nChœurs : Hé hé !\nVoix féminine : À gauche !\nChœurs : Ñu ngi fecc !\nVoix féminine : À droite !\nChœurs : Ñu ngi fecc !\nTous : Un, deux, trois, on tourne !\n\nREFRAIN FINAL\nSabar, sabar, faisons la danse !\nSabar, sabar, quelle belle ambiance !\nÑu ngi fecc, ñu ngi fecc !\nTout le monde danse et se redresse !\nTape, tape dans tes mains,\nTourne, tourne, c’est si bien !\nSabar, sabar, viens avec moi !\nNiani Kids danse avec toi !\n\nOUTRO\nTam tam tam !\nÑu ngi fecc !\nSabar, sabar !\nNiani Kids!"
 }
+
+  {
+    id: "song-sama-xarit",
+    title: "Sama xarit, mon ami",
+    subtitle: "Une chanson en wolof et en français sur l’amitié, le partage et le plaisir de jouer ensemble.",
+    category: "Comptines", emoji: "🤝🏿", duration: "2 min 45", language: "FR + WO", ageBand: "3–4 ans",
+    imageUrl: "https://nianikids.com/wp-content/uploads/2026/12/01_Visuel_01_Presentation.png",
+    lyrics: `INTRO
+Hé hé ! Bonjour les amis !
+Sama kharit ! Mon ami !
+Viens jouer, viens chanter,
+Aujourd'hui, on va s'amuser !
+
+COUPLET 1
+Quand je te vois, je souris,
+Tu es mon ami pour la vie.
+On partage nos jouets,
+On apprend à s'entraider.
+Si tu tombes, je tends la main,
+On avance sur le même chemin.
+Avec toi, je suis content,
+L'amitié, c'est important !
+
+PRÉ-REFRAIN
+Toi et moi, main dans la main,
+On partage le même chemin.
+Un sourire, un petit câlin,
+Et tout va bien !
+
+REFRAIN
+Sama kharit, sama kharit !
+Mon ami, mon petit ami !
+Ñun ñaar, ñun ñaar,
+Ensemble, on va plus loin !
+Sama kharit, sama kharit !
+On joue, on rit, on grandit !
+Un pour tous, tous pour un,
+L'amitié nous rend heureux !
+
+COUPLET 2
+Awa partage ses couleurs,
+Samba apporte sa bonne humeur.
+Bobo nous fait rigoler,
+Avec ses pas de danse déjantés !
+On dit bonjour, on dit merci,
+On prend soin de nos amis.
+Même si nous sommes différents,
+On s'aime tous, tout simplement !
+
+PONT – APPEL ET RÉPONSE
+Voix féminine : Qui est mon ami ?
+Enfants : Sama kharit !
+Voix féminine : Qui joue avec moi ?
+Enfants : Moi, moi, moi !
+Voix féminine : On partage ?
+Enfants : Oui, oui, oui !
+Tous : L'amitié, c'est pour la vie !
+
+REFRAIN FINAL
+Sama kharit, sama kharit !
+Mon ami, mon petit ami !
+Ñun ñaar, ñun ñaar,
+Ensemble, on va plus loin !
+Sama kharit, sama kharit !
+On joue, on rit, on grandit !
+Un pour tous, tous pour un,
+L'amitié nous rend heureux !
+
+OUTRO
+Sama kharit !
+Mon ami !
+Jërëjëf, merci !
+Niani Kids !
+Hé hé ! À bientôt les amis !`
+  },
+  {
+    id: "song-joyeux-noel-amis",
+    title: "Joyeux Noël, les amis !",
+    subtitle: "Une chanson de Noël joyeuse et chaleureuse pour célébrer la famille, les lumières et le plaisir de chanter ensemble.",
+    category: "Comptines", emoji: "🎄", duration: "2 min 31", language: "FR + WO", ageBand: "3–4 ans",
+    imageUrl: "https://nianikids.com/wp-content/uploads/2026/12/file_00000000c5ac81f488f6848f1793344a.png",
+    lyrics: `INTRO
+Hé hé hé ! C'est Noël !
+Les lumières brillent dans le ciel !
+Les amis, venez danser,
+C'est le moment de partager !
+
+COUPLET 1
+Dans la maison, tout est joli,
+Les guirlandes brillent cette nuit.
+Awa accroche les décorations,
+Samba prépare les chansons.
+Bobo apporte un grand sourire,
+Tout le monde est prêt à rire.
+Les petits cadeaux sont bien rangés,
+La fête va bientôt commencer !
+
+PRÉ-REFRAIN
+On ouvre grand nos petits bras,
+On partage ce qu'on a.
+Un peu d'amour, un peu de joie,
+Noël est encore plus beau comme ça !
+
+REFRAIN
+Joyeux Noël, joyeux Noël !
+Les amis, chantez avec nous !
+Joyeux Noël, joyeux Noël !
+Des étoiles brillent partout !
+Joyeux Noël, joyeux Noël !
+On danse et on chante en chœur !
+Joyeux Noël, joyeux Noël !
+La plus belle fête, c'est le bonheur !
+
+COUPLET 2
+Sous le grand arbre illuminé,
+Les enfants viennent se retrouver.
+Un petit jouet, un doux câlin,
+Un beau sourire pour le voisin.
+Au Sénégal, sous le soleil,
+Noël apporte ses merveilles.
+Ñu ngi fi, ensemble aujourd'hui,
+La joie se partage entre amis !
+
+PONT – APPEL ET RÉPONSE
+Voix féminine : Vous êtes prêts ?
+Enfants : Oui, oui, oui !
+Voix féminine : On va chanter ?
+Enfants : Oui, oui, oui !
+Voix féminine : On va partager ?
+Enfants : Oui, oui, oui !
+Tous : Joyeux Noël à tous les amis !
+
+REFRAIN FINAL
+Joyeux Noël, joyeux Noël !
+Les amis, chantez avec nous !
+Joyeux Noël, joyeux Noël !
+Des étoiles brillent partout !
+Joyeux Noël, joyeux Noël !
+On danse et on chante en chœur !
+Joyeux Noël, joyeux Noël !
+La plus belle fête, c'est le bonheur !
+
+OUTRO
+Joyeux Noël !
+Bonne fête les amis !
+Jërëjëf, merci !
+Niani Kids !
+Hé hé hé ! Joyeux Noël !`
+  },
+  {
+    id: "song-petit-papa-noel",
+    title: "Petit Papa Noël",
+    subtitle: "Une chanson tendre et féerique pour partager l’attente des fêtes et chanter en famille.",
+    category: "Berceuses", emoji: "🎅🏿", duration: "3 min 09", language: "FR", ageBand: "3–4 ans",
+    imageUrl: "https://nianikids.com/wp-content/uploads/2026/12/file_000000004da48243b61a6772f57a6bbd.png",
+    lyrics: `INTRO
+Chut, chut… écoutez !
+La nuit vient d'arriver.
+Les étoiles brillent dans le ciel,
+C'est bientôt la nuit de Noël !
+
+COUPLET 1
+Petit Papa Noël, où es-tu ?
+Les enfants t'attendent, le sais-tu ?
+J'ai préparé mon petit soulier,
+Tout près du sapin illuminé.
+Dans la maison, tout est tranquille,
+La lune éclaire notre petite ville.
+Je ferme les yeux, je fais un vœu,
+Que Noël soit joyeux pour tous ceux qu'on aime !
+
+PRÉ-REFRAIN
+Les étoiles font scintiller la nuit,
+Les petits oiseaux se sont endormis.
+Mais dans nos cœurs, il y a du soleil,
+On attend tous tes merveilles !
+
+REFRAIN
+Petit Papa Noël, viens nous voir,
+Avec tes cadeaux et tes histoires.
+Petit Papa Noël, dans la nuit,
+Apporte la joie à tous les petits !
+Ho ho ho ! On va chanter,
+Ho ho ho ! On va danser !
+Petit Papa Noël, sois le bienvenu,
+La magie de Noël est revenue !
+
+COUPLET 2
+Samba regarde par la fenêtre,
+Awa rêve de te voir apparaître.
+Bobo a laissé quelques biscuits,
+Et un verre de lait pour cette nuit.
+Mais le plus beau des cadeaux,
+Ce n'est pas seulement un beau joujou.
+C'est un sourire, une main tendue,
+Et tout l'amour que l'on a reçu.
+
+PONT – APPEL ET RÉPONSE
+Voix féminine : Qui vient ce soir ?
+Enfants : Papa Noël !
+Voix féminine : Que va-t-il apporter ?
+Enfants : De la joie !
+Voix féminine : Et nous, que donnons-nous ?
+Enfants : De l'amour !
+Tous : Joyeux Noël à tous !
+
+REFRAIN FINAL
+Petit Papa Noël, viens nous voir,
+Avec tes cadeaux et tes histoires.
+Petit Papa Noël, dans la nuit,
+Apporte la joie à tous les petits !
+Ho ho ho ! On va chanter,
+Ho ho ho ! On va danser !
+Petit Papa Noël, sois le bienvenu,
+La magie de Noël est revenue !
+
+OUTRO
+Bonne nuit, Papa Noël,
+Merci pour cette nuit si belle.
+À demain, les petits amis,
+Joyeux Noël et bonne nuit !`
+  },
+  {
+    id: "song-salam-salam",
+    title: "Salam, Salam !",
+    subtitle: "Une chanson chaleureuse pour accueillir Ramadan dans un esprit de paix, de partage et de joie en famille.",
+    category: "Comptines", emoji: "🌙", duration: "1 min 59", language: "FR", ageBand: "3–4 ans",
+    lyrics: `INTRO
+Salam, salam !
+Les amis, salam !
+Un beau mois est arrivé,
+Tous ensemble pour le célébrer !
+
+COUPLET 1
+Le matin, je me réveille,
+Le soleil brille dans le ciel.
+Je dis bonjour avec le sourire,
+Aujourd'hui, je veux être gentil.
+Avec Maman et avec Papa,
+On partage beaucoup de joie.
+On apprend à patienter,
+Et surtout à mieux s'aimer.
+
+REFRAIN
+Salam, salam ! Salam alaykoum !
+La paix dans les cœurs, la joie partout !
+Salam, salam ! Chantons tous ensemble,
+Ramadan nous rassemble !
+Salam, salam ! Salam alaykoum !
+Un peu d'amour pour chacun de nous !
+On partage, on sourit,
+Et l'on dit merci pour la vie !
+
+COUPLET 2
+Awa prépare la table avec maman,
+Samba aide papa gentiment.
+Bobo apporte les dattes et l'eau,
+Tout le monde est heureux bientôt.
+On pense aussi aux autres enfants,
+À ceux qui ont besoin de nous.
+Un petit geste, un grand sourire,
+C'est une belle façon de grandir.
+
+PONT – APPEL ET RÉPONSE
+Voix féminine : Que dit-on aux amis ?
+Enfants : Salam !
+Voix féminine : Que partage-t-on ici ?
+Enfants : La joie !
+Voix féminine : Que met-on dans nos cœurs ?
+Enfants : L'amour !
+Tous : Ramadan, quelle joie !
+
+REFRAIN FINAL
+Salam, salam ! Salam alaykoum !
+La paix dans les cœurs, la joie partout !
+Salam, salam ! Chantons tous ensemble,
+Ramadan nous rassemble !
+
+OUTRO
+Salam, salam, mes petits amis,
+Que la paix accompagne vos vies.
+Salam, salam, chantons encore,
+Avec le sourire et plein d'amour !`
+  },
+  {
+    id: "song-inchallah-demain",
+    title: "Inch'Allah, demain sera beau !",
+    subtitle: "Une chanson douce et pleine d’espoir pour apprendre à garder confiance et accueillir demain avec le sourire.",
+    category: "Comptines", emoji: "🌅", duration: "2 min 59", language: "FR + WO", ageBand: "3–4 ans",
+    lyrics: `INTRO – PARLÉ / CHANTÉ
+Coucou les amis !
+Vous savez quoi ?
+Même quand le ciel est gris,
+Le soleil revient parfois !
+Allez, on chante ensemble !
+
+COUPLET 1
+Quand le matin ouvre les yeux,
+Le petit soleil brille dans les cieux.
+Même si la pluie tombe doucement,
+Après la pluie revient le beau temps.
+Un petit sourire, un peu de courage,
+Et de la lumière sur notre passage.
+Aujourd'hui, on fait de notre mieux,
+Demain sera encore plus merveilleux !
+
+PRÉ-REFRAIN
+Un pas devant, puis un autre pas,
+On garde confiance, on n'abandonne pas.
+Avec l'amour dans notre cœur,
+On avance sans avoir peur !
+
+REFRAIN
+Inch'Allah, demain sera beau,
+Un nouveau soleil brillera là-haut.
+Avec l'espoir dans notre cœur,
+Chaque jour nous apporte du bonheur !
+Inch'Allah, on va sourire,
+On va chanter, on va grandir !
+Petit à petit, pas à pas,
+Un joli jour nous attend là-bas !
+
+COUPLET 2
+Si je tombe, je me relève,
+Je continue de suivre mes rêves.
+Si je suis triste, je peux parler,
+À ceux qui m'aiment et savent m'aider.
+Maman me dit : « Garde courage ! »
+Papa me dit : « Tourne la page ! »
+Et dans mon cœur, je sais déjà,
+Que demain nous sourira !
+
+PRÉ-REFRAIN 2
+Un peu de patience, un peu d'amour,
+La vie nous réserve de beaux jours.
+On dit merci pour aujourd'hui,
+Et l'on accueille demain avec envie !
+
+REFRAIN
+Inch'Allah, demain sera beau,
+Un nouveau soleil brillera là-haut.
+Avec l'espoir dans notre cœur,
+Chaque jour nous apporte du bonheur !
+Inch'Allah, on va sourire,
+On va chanter, on va grandir !
+Petit à petit, pas à pas,
+Un joli jour nous attend là-bas !
+
+PONT – APPEL ET RÉPONSE
+Voix principale : Quand le ciel est gris ?
+Les enfants : On garde espoir !
+Voix principale : Quand vient la nuit ?
+Les enfants : Le soleil revient !
+Voix principale : Et demain alors ?
+Les enfants : Ce sera beau !
+Tous : Inch'Allah ! Inch'Allah !
+
+REFRAIN FINAL
+Inch'Allah, demain sera beau,
+Un nouveau soleil brillera là-haut.
+Avec l'espoir dans notre cœur,
+Chaque jour nous apporte du bonheur !
+Inch'Allah, on va sourire,
+On va chanter, on va grandir !
+Petit à petit, pas à pas,
+Un joli jour nous attend là-bas !
+
+OUTRO
+Merci pour aujourd'hui,
+Merci pour la vie !
+Inch'Allah, demain sera beau !
+Hé hé ! À demain les amis !`
+  },
 ];
