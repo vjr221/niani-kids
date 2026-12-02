@@ -119,6 +119,20 @@ export const audioCatalog: AudioTrackRecord[] = [
   "rightsConfirmed": true,
   "notes": "Master WAV version B validé définitivement par le responsable Niani Kids le 30 novembre 2026 ; paroles, langue et droits confirmés."
 }
+  {
+    contentId: 'song-salam-salam', attachmentId: 934, durationSeconds: 119,
+    sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-%E2%80%94-Salam-Salam-Oriental-Take-A.wav',
+    assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-%E2%80%94-Salam-Salam-Oriental-Take-A.wav',
+    reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
+    notes: 'Master WAV Oriental Take 2, 1 min 59 s, validé par le responsable Niani Kids.'
+  },
+  {
+    contentId: 'song-inchallah-demain-sera-beau', attachmentId: 933, durationSeconds: 179,
+    sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-035-%E2%80%94-InchAllah-demain-sera-beau-.wav',
+    assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-035-%E2%80%94-InchAllah-demain-sera-beau-.wav',
+    reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
+    notes: 'Master WAV Take 1, 2 min 58,8 s, paroles V1 validées ; visuels encore en production.'
+  },
 ];
 const yaayeTrack = audioCatalog.find((track) => track.contentId === 'song-yaaye-sama-yaay');
 if (yaayeTrack) yaayeTrack.alternateSources = [{
