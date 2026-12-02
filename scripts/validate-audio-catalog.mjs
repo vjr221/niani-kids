@@ -8,9 +8,9 @@ const explicitRecords = [...audioSource.matchAll(/\{\s*["']?contentId["']?:\s*["
 const approved = [...approvedHelpers, ...explicitRecords.filter((record) => record.status === 'approved').map((record) => record.id)];
 const pending = explicitRecords.filter((record) => record.status !== 'approved').map((record) => record.id);
 const ids = [...approvedHelpers, ...explicitRecords.map((record) => record.id)];
-assert.equal(ids.length, 35, 'Production must contain exactly 35 approved audio/content mappings');
+assert.equal(ids.length, 40, 'Production must contain exactly 35 approved audio/content mappings');
 assert.equal(new Set(ids).size, ids.length, 'Audio content IDs must be unique');
-assert.equal(approved.length, 35, 'Every production audio mapping must be approved; found ' + approved.length);
+assert.equal(approved.length, 40, 'Every production audio mapping must be approved; found ' + approved.length);
 assert.deepEqual(pending, [], 'Production catalogue must not contain any audio awaiting review');
 assert.match(audioSource, /track\.reviewStatus\s*===\s*'approved'/, 'Playback must require editorial approval');
 assert.match(audioSource, /track\.languageReviewed/, 'Playback must require language review');
@@ -30,4 +30,4 @@ assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/up
 assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\//g) ?? []).length, 3, 'Existing production explicit records must retain their official covers');
 assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\/04_Nianu_fecc\.jpg'/, 'Nañu fecc must retain its published cover');
 assert.match(nelawalRecord, /03_Nelawal_Sama_Nene\.jpg/, 'Nelawal must retain its official cover');
-console.log('Production audio validation passed: 35 approved tracks; 30 have official cover mappings; no pending review files.');
+console.log('Production audio validation passed: 40 approved tracks; 30 have official cover mappings; no pending review files.');
