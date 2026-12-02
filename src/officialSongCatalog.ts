@@ -406,4 +406,27 @@ export const officialSongs: ContentItem[] = [
   "ageBand": "3–4 ans",
   "lyrics": "INTRO\nHé hé ! Vous êtes prêts ?\nLes amis, levez les mains !\nTam tam tam ! Écoutez le sabar !\nÑu ngi fecc ! On va danser !\n\nCOUPLET 1\nLe tambour commence à jouer,\nTout le village vient danser.\nÀ gauche, à droite, un petit pas,\nTape des mains, suis le rythme avec moi !\nSamba saute, Awa tourne,\nBobo danse et fait la ronde.\nBaobab balance ses branches,\nQuelle belle fête, quelle ambiance !\n\nPRÉ-REFRAIN\nUn petit pas devant,\nUn petit pas derrière,\nOn bouge doucement,\nTous ensemble, c’est merveilleux !\n\nREFRAIN\nSabar, sabar, faisons la danse !\nSabar, sabar, quelle belle ambiance !\nÑu ngi fecc, ñu ngi fecc !\nTout le monde danse et se redresse !\nTape, tape dans tes mains,\nTourne, tourne, c’est si bien !\nSabar, sabar, viens avec moi !\nLa danse du Sénégal est là !\n\nCOUPLET 2\nLes tambours parlent avec le cœur,\nIls nous donnent tant de bonheur.\nLe sabar rassemble les amis,\nLes petits et les grands aussi.\nÀ Dakar comme au village,\nLa musique traverse les âges.\nOn partage notre tradition,\nAvec amour et passion !\n\nPONT – APPEL ET RÉPONSE\nVoix féminine : Les mains en haut !\nChœurs : Hé hé !\nVoix féminine : Les mains en bas !\nChœurs : Hé hé !\nVoix féminine : À gauche !\nChœurs : Ñu ngi fecc !\nVoix féminine : À droite !\nChœurs : Ñu ngi fecc !\nTous : Un, deux, trois, on tourne !\n\nREFRAIN FINAL\nSabar, sabar, faisons la danse !\nSabar, sabar, quelle belle ambiance !\nÑu ngi fecc, ñu ngi fecc !\nTout le monde danse et se redresse !\nTape, tape dans tes mains,\nTourne, tourne, c’est si bien !\nSabar, sabar, viens avec moi !\nNiani Kids danse avec toi !\n\nOUTRO\nTam tam tam !\nÑu ngi fecc !\nSabar, sabar !\nNiani Kids!"
 }
+  {
+    id: 'song-salam-salam',
+    title: 'Salam, Salam !',
+    subtitle: 'Une chanson joyeuse pour les tout-petits, aux sonorités afro-pop et orientales, dans l’esprit du Ramadan 2027.',
+    category: 'Comptines',
+    emoji: '🌙',
+    duration: '1 min 59',
+    language: 'FR + WO',
+    featured: false,
+    isAudioReference: true
+  },
+  {
+    id: 'song-inchallah-demain-sera-beau',
+    title: 'Inch’Allah, demain sera beau',
+    subtitle: 'Une chanson douce et pleine d’espoir pour les enfants, autour du souhait que demain soit beau.',
+    category: 'Comptines',
+    emoji: '🌅',
+    duration: '2 min 59',
+    language: 'FR + WO',
+    featured: false,
+    isAudioReference: true
+  },
+
 ];
