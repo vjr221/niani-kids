@@ -408,7 +408,7 @@ export const officialSongs: ContentItem[] = [
 }
 
   {
-    id: "song-sama-xarit",
+    "id": "song-sama-xarit",
     title: "Sama xarit, mon ami",
     subtitle: "Une chanson en wolof et en français sur l’amitié, le partage et le plaisir de jouer ensemble.",
     category: "Comptines", emoji: "🤝🏿", duration: "2 min 45", language: "FR + WO", ageBand: "3–4 ans",
@@ -482,7 +482,7 @@ Niani Kids !
 Hé hé ! À bientôt les amis !`
   },
   {
-    id: "song-joyeux-noel-amis",
+    "id": "song-joyeux-noel-amis",
     title: "Joyeux Noël, les amis !",
     subtitle: "Une chanson de Noël joyeuse et chaleureuse pour célébrer la famille, les lumières et le plaisir de chanter ensemble.",
     category: "Comptines", emoji: "🎄", duration: "2 min 31", language: "FR + WO", ageBand: "3–4 ans",
@@ -556,7 +556,7 @@ Niani Kids !
 Hé hé hé ! Joyeux Noël !`
   },
   {
-    id: "song-petit-papa-noel",
+    "id": "song-petit-papa-noel",
     title: "Petit Papa Noël",
     subtitle: "Une chanson tendre et féerique pour partager l’attente des fêtes et chanter en famille.",
     category: "Berceuses", emoji: "🎅🏿", duration: "3 min 09", language: "FR", ageBand: "3–4 ans",
@@ -629,7 +629,7 @@ Merci pour cette nuit si belle.
 Joyeux Noël et bonne nuit !`
   },
   {
-    id: "song-salam-salam",
+    "id": "song-salam-salam",
     title: "Salam, Salam !",
     subtitle: "Une chanson chaleureuse pour accueillir Ramadan dans un esprit de paix, de partage et de joie en famille.",
     category: "Comptines", emoji: "🌙", duration: "1 min 59", language: "FR", ageBand: "3–4 ans",
@@ -691,7 +691,7 @@ Salam, salam, chantons encore,
 Avec le sourire et plein d'amour !`
   },
   {
-    id: "song-inchallah-demain",
+    "id": "song-inchallah-demain",
     title: "Inch'Allah, demain sera beau !",
     subtitle: "Une chanson douce et pleine d’espoir pour apprendre à garder confiance et accueillir demain avec le sourire.",
     category: "Comptines", emoji: "🌅", duration: "2 min 59", language: "FR + WO", ageBand: "3–4 ans",
