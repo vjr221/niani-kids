@@ -6,7 +6,7 @@
 import type { ContentItem } from './content';
 export type AudioReviewStatus = 'needs-identification' | 'needs-editorial-review' | 'approved';
 export type AudioAlternateRecord = { title: string; sourceUrl: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean };
-export type AudioTrackRecord = { durationSeconds?: number; contentId: ContentItem['id']; attachmentId?: number; sourceUrl?: string; assetPath?: string; coverUrl?: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean; notes: string; alternateSources?: AudioAlternateRecord[] };
+export type AudioTrackRecord = { durationSeconds?: number; contentId: ContentItem['id']; attachmentId?: number; masterWavAttachmentId?: number; sourceUrl?: string; assetPath?: string; coverUrl?: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean; notes: string; alternateSources?: AudioAlternateRecord[] };
 const approved = (contentId: ContentItem['id'], attachmentId: number, url: string, coverFile: string): AudioTrackRecord => ({
   contentId, attachmentId, sourceUrl: url, assetPath: url, coverUrl: `https://nianikids.com/wp-content/uploads/2026/11/${coverFile}`,
   reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
@@ -121,7 +121,7 @@ export const audioCatalog: AudioTrackRecord[] = [
 },
 
   {
-    contentId: 'song-sama-xarit', attachmentId: 918, durationSeconds: 165,
+    contentId: 'song-sama-xarit', attachmentId: 959, masterWavAttachmentId: 918, durationSeconds: 165,
     coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/01_Visuel_01_Presentation.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-031-Sama-xarit-mon-ami.mp3',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-031-Sama-xarit-mon-ami.mp3',
@@ -129,7 +129,7 @@ export const audioCatalog: AudioTrackRecord[] = [
     notes: 'NK-031 — Master WAV validé, paroles publiées et vérifiées sur WordPress.'
   },
   {
-    contentId: 'song-joyeux-noel-amis', attachmentId: 919, durationSeconds: 151,
+    contentId: 'song-joyeux-noel-amis', attachmentId: 960, masterWavAttachmentId: 919, durationSeconds: 151,
     coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/file_00000000c5ac81f488f6848f1793344a.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-032-Joyeux-Noel-les-amis.mp3',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-032-Joyeux-Noel-les-amis.mp3',
@@ -137,7 +137,7 @@ export const audioCatalog: AudioTrackRecord[] = [
     notes: 'NK-032 — Master WAV Take B validé, paroles publiées et vérifiées sur WordPress.'
   },
   {
-    contentId: 'song-petit-papa-noel', attachmentId: 922, durationSeconds: 189,
+    contentId: 'song-petit-papa-noel', attachmentId: 961, masterWavAttachmentId: 922, durationSeconds: 189,
     coverUrl: 'https://nianikids.com/wp-content/uploads/2026/12/file_000000004da48243b61a6772f57a6bbd.png',
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-033-Petit-Papa-Noel.mp3',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-033-Petit-Papa-Noel.mp3',
@@ -145,14 +145,14 @@ export const audioCatalog: AudioTrackRecord[] = [
     notes: 'NK-033 — Master WAV Take A validé, paroles publiées et vérifiées sur WordPress.'
   },
   {
-    contentId: 'song-salam-salam', attachmentId: 934, durationSeconds: 119,
+    contentId: 'song-salam-salam', attachmentId: 962, masterWavAttachmentId: 934, durationSeconds: 119,
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-Salam-Salam.mp3',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-Salam-Salam.mp3',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
     notes: 'NK-034 — Master Oriental Take 2 approuvé ; le fichier Take A est confirmé comme le master correspondant.'
   },
   {
-    contentId: 'song-inchallah-demain', attachmentId: 933, durationSeconds: 179,
+    contentId: 'song-inchallah-demain', attachmentId: 963, masterWavAttachmentId: 933, durationSeconds: 179,
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-035-InchAllah-demain-sera-beau.mp3',
     assetPath: 'https://nianikids.com/wp-content/uploads/2026/12/NK-035-InchAllah-demain-sera-beau.mp3',
     reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
