@@ -24,10 +24,10 @@ assert.match(nelawalRecord, /reviewStatus:\s*'approved'/, 'User-approved Nelawal
 assert.match(nelawalRecord, /languageReviewed:\s*true/, 'User-approved Nelawal must retain language approval');
 assert.match(nelawalRecord, /rightsConfirmed:\s*true/, 'Owner-confirmed Nelawal rights must be preserved');
 assert.match(audioSource, /Yaaye-Sama-Yaay-Version-Masculine\.mp3/, 'Yaaye masculine alternative must be present');
-assert.match(audioSource, /coverUrl:\s*`https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\//, 'Approved audio records must expose official cover art');
+assert.match(audioSource, /coverUrl:\s*`https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\///, 'Approved audio records must expose official cover art');
 assert.equal((audioSource.match(/approved\('[^']+',\d+,'[^']+','[^']+\.jpg'\)/g) ?? []).length, 27, 'All helper-based approved tracks must have a 16:9 cover mapping');
-assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\/05_Nu_ngi_fii\.jpg'/, 'The Niani theme song must have its official cover');
-assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\//g) ?? []).length, 6, 'Existing production explicit records must retain their official covers');
-assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/11\/04_Nianu_fecc\.jpg'/, 'Nañu fecc must retain its published cover');
+assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\//05_Nu_ngi_fii\.jpg'/, 'The Niani theme song must have its official cover');
+assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\///g) ?? []).length, 6, 'Existing production explicit records must retain their official covers');
+assert.match(audioSource, /coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\//04_Nianu_fecc\.jpg'/, 'Nañu fecc must retain its published cover');
 assert.match(nelawalRecord, /03_Nelawal_Sama_Nene\.jpg/, 'Nelawal must retain its official cover');
-console.log('Production audio validation passed: 40 approved tracks; 30 have official cover mappings; no pending review files.');
+console.log('Production audio validation passed: 40 approved tracks; 33 have official cover mappings; no pending review files.');
