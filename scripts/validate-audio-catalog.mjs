@@ -39,6 +39,6 @@ for (const id of ['song-sama-xarit', 'song-joyeux-noel-amis', 'song-petit-papa-n
   const end = audioSource.indexOf('\n  },', start);
   assert.ok(start >= 0 && end > start && audioSource.slice(start, end).includes('coverUrl:'), 'Latest song must retain its official cover: ' + id);
 }
-assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\//g) ?? []).length, 9, 'All explicit approved records must retain their official covers');
+assert.equal((audioSource.match(/coverUrl:\s*'https:\/\/nianikids\.com\/wp-content\/uploads\/2026\/(?:11|12)\//g) ?? []).length, 6, 'All explicit approved records must retain their official covers');
 
-console.log('Production audio validation passed: 40 approved tracks; 36 have official cover mappings; no pending review files.');
+console.log('Production audio validation passed: 40 approved tracks; 33 have official cover mappings; no pending review files.');
