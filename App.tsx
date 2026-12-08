@@ -28,6 +28,8 @@ const favoriteContentMap = new Map<string, ContentItem>(
 );
 const allKnownContents: ContentItem[] = [...favoriteContentMap.values()];
 const validFavoriteIds = new Set(allKnownContents.map(item => item.id));
+const remoteContentIds = new Set<string>();
+const remoteAudioContentIds = new Set<string>();
 
 function cleanRemoteLyrics(value: string): string {
   let lyrics = value.trim();
@@ -53,6 +55,13 @@ function formatRemoteDuration(seconds?: number | null): string {
 }
 
 function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
+  for (const id of remoteContentIds) favoriteContentMap.delete(id);
+  remoteContentIds.clear();
+  for (const id of remoteAudioContentIds) {
+    const index = audioCatalog.findIndex(track => track.contentId === id);
+    if (index >= 0) audioCatalog.splice(index, 1);
+  }
+  remoteAudioContentIds.clear();
   const additions: ContentItem[] = [];
   for (const record of records) {
     if (!record.content_id || HIDDEN_LEGACY_CONTENT_IDS.has(record.content_id)) continue;
@@ -73,6 +82,7 @@ function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
     };
     additions.push(item);
     favoriteContentMap.set(item.id, item);
+    remoteContentIds.add(item.id);
 
     // The public WordPress API only returns audio_url when the audio is validated
     // and rights are confirmed. Language review is an additional playback gate.
@@ -87,6 +97,7 @@ function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
         rightsConfirmed: true,
         notes: 'Audio publié par l’API Niani Kids après validation du fichier et confirmation des droits.',
       });
+      remoteAudioContentIds.add(item.id);
     }
   }
 
