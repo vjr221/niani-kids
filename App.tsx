@@ -8,6 +8,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { contents as starterContents, ContentItem } from './src/content';
 import { officialSongs } from './src/officialSongCatalog';
+import { fetchWordPressSongCatalog, WordPressSongRecord } from './src/wordpressSongCatalog';
 import { Language, translations } from './src/i18n';
 import AudioPlayerCard from './src/AudioPlayerCard';
 import { audioCatalog, getAudioTrack, isAudioReady } from './src/audioCatalog';
@@ -16,13 +17,95 @@ import { siteResources } from './src/siteResources';
 import { fetchPublishedVideos, getYouTubeThumbnail, getYouTubeWatchUrl, VideoRecord } from './src/videoCatalog';
 
 const Tab = createBottomTabNavigator();
-// Published WordPress songs are the source of truth for the mobile music library.
-// Keep the locally authored story collection alongside them.
-const contents: ContentItem[] = [...officialSongs, ...starterContents.filter(item => item.category === 'Histoires')];
-const favoriteContentMap = new Map(starterContents.map(item => [item.id, item]));
-officialSongs.forEach(item => favoriteContentMap.set(item.id, item));
-const allKnownContents = [...favoriteContentMap.values()];
+// WordPress is the live source for published songs; local catalogues remain the offline fallback.
+const HIDDEN_LEGACY_CONTENT_IDS = new Set(['song-niani-kids']); // Bonjour, bonjour V1 was intentionally retired.
+const LOCAL_STORIES = starterContents.filter(item => item.category === 'Histoires');
+const contents: ContentItem[] = [...officialSongs, ...LOCAL_STORIES];
+const favoriteContentMap = new Map<string, ContentItem>(
+  [...starterContents, ...officialSongs]
+    .filter(item => !HIDDEN_LEGACY_CONTENT_IDS.has(item.id))
+    .map(item => [item.id, item]),
+);
+const allKnownContents: ContentItem[] = [...favoriteContentMap.values()];
 const validFavoriteIds = new Set(allKnownContents.map(item => item.id));
+const remoteContentIds = new Set<string>();
+const remoteAudioContentIds = new Set<string>();
+
+function cleanRemoteLyrics(value: string): string {
+  let lyrics = value.trim();
+  const originalLyrics = lyrics.match(/Paroles originales[\\s\\S]*/i);
+  if (originalLyrics) lyrics = originalLyrics[0].replace(/^Paroles originales\\s*/i, '');
+  lyrics = lyrics.replace(/\\n{2,}(?:À découvrir aussi|En images\\s*:|Pour jouer après la chanson)[\\s\\S]*$/i, '');
+  return lyrics.trim();
+}
+
+function remoteCategory(themes: string[] = []): ContentItem['category'] {
+  const theme = themes.join(' ').toLocaleLowerCase();
+  if (/berceuse|calme|sommeil/.test(theme)) return 'Berceuses';
+  if (/nombre|couleur|apprendre|éducatif/.test(theme)) return 'J’apprends';
+  return 'Comptines';
+}
+
+function formatRemoteDuration(seconds?: number | null): string {
+  if (!seconds || !Number.isFinite(seconds) || seconds <= 0) return 'Durée à confirmer';
+  const rounded = Math.round(seconds);
+  const minutes = Math.floor(rounded / 60);
+  const remaining = rounded % 60;
+  return minutes ? (remaining ? `${minutes} min ${remaining} s` : `${minutes} min`) : `${remaining} s`;
+}
+
+function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
+  for (const id of remoteContentIds) favoriteContentMap.delete(id);
+  remoteContentIds.clear();
+  for (const id of remoteAudioContentIds) {
+    const index = audioCatalog.findIndex(track => track.contentId === id);
+    if (index >= 0) audioCatalog.splice(index, 1);
+  }
+  remoteAudioContentIds.clear();
+  const additions: ContentItem[] = [];
+  for (const record of records) {
+    if (!record.content_id || HIDDEN_LEGACY_CONTENT_IDS.has(record.content_id)) continue;
+    if (favoriteContentMap.has(record.content_id)) continue;
+    const lyrics = cleanRemoteLyrics(record.lyrics ?? '');
+    if (!lyrics) continue;
+    const item: ContentItem = {
+      id: record.content_id,
+      title: record.title?.trim() || 'Nouvelle chanson Niani Kids',
+      subtitle: record.excerpt?.trim() || 'Une nouvelle chanson à découvrir en famille.',
+      category: remoteCategory(record.themes),
+      emoji: '🎵',
+      duration: formatRemoteDuration(record.duration_seconds),
+      language: 'FR',
+      featured: false,
+      lyrics,
+      imageUrl: record.image_url || undefined,
+    };
+    additions.push(item);
+    favoriteContentMap.set(item.id, item);
+    remoteContentIds.add(item.id);
+
+    // The public WordPress API only returns audio_url when the audio is validated
+    // and rights are confirmed. Language review is an additional playback gate.
+    if (record.audio_url && record.language_reviewed && !audioCatalog.some(track => track.contentId === item.id)) {
+      audioCatalog.push({
+        contentId: item.id,
+        sourceUrl: record.audio_url,
+        assetPath: record.audio_url,
+        coverUrl: record.image_url || undefined,
+        reviewStatus: 'approved',
+        languageReviewed: true,
+        rightsConfirmed: true,
+        notes: 'Audio publié par l’API Niani Kids après validation du fichier et confirmation des droits.',
+      });
+      remoteAudioContentIds.add(item.id);
+    }
+  }
+
+  contents.splice(0, contents.length, ...officialSongs, ...LOCAL_STORIES, ...additions);
+  allKnownContents.splice(0, allKnownContents.length, ...favoriteContentMap.values());
+  validFavoriteIds.clear();
+  for (const item of allKnownContents) validFavoriteIds.add(item.id);
+}
 const YOUTUBE = 'https://youtube.com/@nianikids';
 const TIKTOK = 'https://www.tiktok.com/@niani.kids';
 const FACEBOOK = 'https://www.facebook.com/nianikids/';
@@ -449,6 +532,32 @@ function AppContent() {
     }
     if(languageValue==='fr'||languageValue==='wo')setLangState(languageValue);
   }).catch(()=>{}).finally(()=>setFavoritesHydrated(true));},[]);
+  useEffect(()=>{
+    let cancelled=false;
+    const refreshCatalog=async()=>{
+      try {
+        const cached=await AsyncStorage.getItem('niani-wordpress-song-catalog-v1');
+        if(cached&&!cancelled){
+          try {
+            const parsed=JSON.parse(cached);
+            if(Array.isArray(parsed?.songs))applyWordPressSongCatalog(parsed.songs);
+          } catch { /* Keep the built-in catalogue if the local cache is damaged. */ }
+        }
+        const remote=await fetchWordPressSongCatalog();
+        if(cancelled)return;
+        applyWordPressSongCatalog(remote.songs);
+        AsyncStorage.setItem('niani-wordpress-song-catalog-v1',JSON.stringify(remote)).catch(()=>{});
+        const [storedFavorites,lastContent]=await AsyncStorage.multiGet(['niani-favorites','niani-last-content']);
+        if(cancelled)return;
+        setFavorites(old=>[...new Set([...parseFavorites(storedFavorites[1],validFavoriteIds),...old.filter(id=>validFavoriteIds.has(id))])]);
+        if(lastContent[1]&&validFavoriteIds.has(lastContent[1]))setLastContentId(lastContent[1]);
+      } catch {
+        // Offline mode keeps the last cached catalogue and the built-in fallback.
+      }
+    };
+    refreshCatalog();
+    return ()=>{cancelled=true;};
+  },[]);
   useEffect(()=>{
     if(!favoritesHydrated||favoritesRevision===0)return;
     const snapshot=[...favorites];
