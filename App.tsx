@@ -33,12 +33,38 @@ const remoteAudioContentIds = new Set<string>();
 
 function cleanRemoteLyrics(value: string): string {
   let lyrics = value.trim();
-  const originalLyrics = lyrics.match(/Paroles originales[\s\S]*/i);
-  if (originalLyrics) lyrics = originalLyrics[0].replace(/^Paroles originales\s*/i, '');
+  const originalMarker = lyrics.match(/Paroles originales/i);
+  if (originalMarker?.index !== undefined) {
+    lyrics = lyrics.slice(originalMarker.index + originalMarker[0].length);
+  } else {
+    // Some recent WordPress entries use a short listening CTA and a "Paroles – title" heading.
+    lyrics = lyrics.replace(/^\s*Écouter la chanson\s*/i, '');
+    lyrics = lyrics.replace(/^\s*Paroles\s*[–—-][^\n]*(?:\n+|$)/i, '');
+  }
   lyrics = lyrics.replace(/\n{2,}(?:À découvrir aussi|En images\s*:|Pour jouer après la chanson)[\s\S]*$/i, '');
   return lyrics.trim();
 }
 
+function decodeRemoteText(value: string): string {
+  const entities: Record<string, string> = {
+    '&amp;': '&',
+    '&apos;': "'",
+    '&quot;': '"',
+    '&nbsp;': ' ',
+    '&rsquo;': '’',
+    '&lsquo;': '‘',
+    '&rdquo;': '”',
+    '&ldquo;': '“',
+    '&eacute;': 'é',
+    '&Eacute;': 'É',
+    '&agrave;': 'à',
+    '&Agrave;': 'À',
+    '&#8217;': '’',
+    '&#8211;': '–',
+    '&#8212;': '—',
+  };
+  return value.replace(/&(?:amp|apos|quot|nbsp|rsquo|lsquo|rdquo|ldquo|eacute|Eacute|agrave|Agrave);|&#(?:8217|8211|8212);/g, entity => entities[entity] ?? entity);
+}
 function remoteCategory(themes: string[] = []): ContentItem['category'] {
   const theme = themes.join(' ').toLocaleLowerCase();
   if (/berceuse|calme|sommeil/.test(theme)) return 'Berceuses';
@@ -70,7 +96,7 @@ function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
     if (!lyrics) continue;
     const item: ContentItem = {
       id: record.content_id,
-      title: record.title?.trim() || 'Nouvelle chanson Niani Kids',
+      title: decodeRemoteText(record.title?.trim() || 'Nouvelle chanson Niani Kids'),
       subtitle: record.excerpt?.trim() || 'Une nouvelle chanson à découvrir en famille.',
       category: remoteCategory(record.themes),
       emoji: '🎵',
