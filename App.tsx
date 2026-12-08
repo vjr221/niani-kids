@@ -33,9 +33,9 @@ const remoteAudioContentIds = new Set<string>();
 
 function cleanRemoteLyrics(value: string): string {
   let lyrics = value.trim();
-  const originalLyrics = lyrics.match(/Paroles originales[\\s\\S]*/i);
-  if (originalLyrics) lyrics = originalLyrics[0].replace(/^Paroles originales\\s*/i, '');
-  lyrics = lyrics.replace(/\\n{2,}(?:À découvrir aussi|En images\\s*:|Pour jouer après la chanson)[\\s\\S]*$/i, '');
+  const originalLyrics = lyrics.match(/Paroles originales[\s\S]*/i);
+  if (originalLyrics) lyrics = originalLyrics[0].replace(/^Paroles originales\s*/i, '');
+  lyrics = lyrics.replace(/\n{2,}(?:À découvrir aussi|En images\s*:|Pour jouer après la chanson)[\s\S]*$/i, '');
   return lyrics.trim();
 }
 
