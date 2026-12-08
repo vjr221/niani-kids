@@ -118,7 +118,7 @@ export const audioCatalog: AudioTrackRecord[] = [
   "languageReviewed": true,
   "rightsConfirmed": true,
   "notes": "Master WAV version B validé définitivement par le responsable Niani Kids le 30 novembre 2026 ; paroles, langue et droits confirmés."
-}
+},
   {
     contentId: 'song-salam-salam', attachmentId: 934, durationSeconds: 119,
     sourceUrl: 'https://nianikids.com/wp-content/uploads/2026/12/NK-034-%E2%80%94-Salam-Salam-Oriental-Take-A.wav',
