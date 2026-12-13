@@ -7,7 +7,7 @@ function safeFileName(contentId: string, sourceUrl: string): string {
   let extension = '.mp3';
   try {
     const pathname = new URL(sourceUrl).pathname;
-    const match = pathname.match(/\\.(mp3|wav|m4a|aac|ogg)$/i);
+    const match = pathname.match(/\.(mp3|wav|m4a|aac|ogg)$/i);
     if (match) extension = match[0].toLowerCase();
   } catch {
     // Keep the safe MP3 fallback for malformed URL strings; download validates below.
@@ -33,7 +33,7 @@ export async function getOfflineAudioFile(contentId: string, sourceUrl: string):
 }
 
 export async function downloadOfflineAudio(contentId: string, sourceUrl: string): Promise<OfflineAudioFile> {
-  if (!/^https:\\/\\//i.test(sourceUrl)) throw new Error('Only secure HTTPS audio URLs can be downloaded.');
+  if (!/^https:\/\//i.test(sourceUrl)) throw new Error('Only secure HTTPS audio URLs can be downloaded.');
   ensureDirectory();
   const destination = fileFor(contentId, sourceUrl);
   if (destination.exists && destination.size > 0) return { uri: destination.uri, size: destination.size };
