@@ -24,7 +24,8 @@
     "react-native-screens": "~4.16.0",
     "expo-speech": "~14.0.7",
     "expo-audio": "~1.1.1",
-    "expo-asset": "~12.0.13"
+    "expo-asset": "~12.0.13",
+    "expo-file-system": "~19.0.24"
   },
   "devDependencies": {
     "@types/react": "~19.1.10",
@@ -33,4 +34,4 @@
   "engines": {
     "node": ">=20.19.0"
   }
-}
+}\n

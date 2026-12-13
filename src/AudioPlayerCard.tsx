@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { deleteOfflineAudio, downloadOfflineAudio, getOfflineAudioFile } from './offlineAudio';
 
 type Props = {
   title: string;
+  contentId?: string;
   source: string;
   coverUrl?: string;
   language: 'FR' | 'WO' | 'FR + WO';
@@ -18,24 +20,68 @@ const formatTime = (seconds: number) => {
 };
 
 /** Published playback requires approval; reviewMode is reserved for the parent-gated QA panel. */
-export default function AudioPlayerCard({ title, source, coverUrl, language, uiLanguage = 'fr', reviewMode = false }: Props) {
+export default function AudioPlayerCard({ title, contentId, source, coverUrl, language, uiLanguage = 'fr', reviewMode = false }: Props) {
   const player = useAudioPlayer(source, { updateInterval: 500 });
   const status = useAudioPlayerStatus(player);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [playbackSetupError, setPlaybackSetupError] = useState(false);
+  const [offlineUri, setOfflineUri] = useState<string | null>(null);
+  const [offlineSize, setOfflineSize] = useState(0);
+  const [downloading, setDownloading] = useState(false);
+  const [offlineError, setOfflineError] = useState(false);
   useEffect(() => {
     setLoadTimedOut(false);
     if (status.isLoaded) return;
     const timeout = setTimeout(() => setLoadTimedOut(true), 15000);
     return () => clearTimeout(timeout);
   }, [source, status.isLoaded, retryCount]);
+  useEffect(() => {
+    let active = true;
+    setOfflineUri(null);
+    setOfflineSize(0);
+    if (!contentId || reviewMode) return () => { active = false; };
+    getOfflineAudioFile(contentId, source).then((file) => {
+      if (!active) return;
+      if (file) {
+        setOfflineUri(file.uri);
+        setOfflineSize(file.size);
+        player.replace(file.uri);
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [contentId, source, reviewMode, player]);
+
+  const handleOfflineAction = async () => {
+    if (!contentId || downloading) return;
+    setDownloading(true);
+    setOfflineError(false);
+    try {
+      if (offlineUri) {
+        await deleteOfflineAudio(contentId, source);
+        setOfflineUri(null);
+        setOfflineSize(0);
+        player.replace(source);
+      } else {
+        const file = await downloadOfflineAudio(contentId, source);
+        setOfflineUri(file.uri);
+        setOfflineSize(file.size);
+        player.replace(file.uri);
+      }
+    } catch {
+      setOfflineError(true);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const formatBytes = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} Mo` : `${Math.max(1, Math.round(bytes / 1024))} Ko`;
   const duration = Math.max(0, status.duration || 0);
   const current = Math.min(duration, Math.max(0, status.currentTime || 0));
   const progress = duration > 0 ? (current / duration) * 100 : 0;
   const copy = uiLanguage === 'wo'
-    ? { recorded: 'WOY BU ÑU ENREGISTRE', progress: 'Yoonu woy bi', back: 'Delluwaat ci 10 sekond', forward: 'Dem kanam ci 10 sekond', pause: 'Taxawal tuuti woy bi', listen: 'Déglu woy bi', loading: 'Mi ngi yeb', error: 'Woy wi mënees koo yeb. Seetal internet bi te jéemaat.', retry: 'Jéemaat', pauseButton: 'Ⅱ Taxawal', playbackError: 'Mëneesul tàmbali woy wi. Jéemaat.' }
-    : { recorded: 'CHANSON ENREGISTRÉE', progress: 'Progression de la chanson', back: 'Reculer de dix secondes', forward: 'Avancer de dix secondes', pause: 'Mettre la chanson en pause', listen: 'Écouter la chanson', loading: 'Chargement…', error: 'La chanson ne peut pas être chargée. Vérifiez la connexion Internet puis réessayez.', retry: 'Réessayer', pauseButton: 'Ⅱ Pause', playbackError: 'La lecture n’a pas pu démarrer. Réessayez.' };
+    ? { recorded: 'WOY BU ÑU ENREGISTRE', progress: 'Yoonu woy bi', back: 'Delluwaat ci 10 sekond', forward: 'Dem kanam ci 10 sekond', pause: 'Taxawal tuuti woy bi', listen: 'Déglu woy bi', loading: 'Mi ngi yeb', error: 'Woy wi mënees koo yeb. Seetal internet bi te jéemaat.', retry: 'Jéemaat', pauseButton: 'Ⅱ Taxawal', playbackError: 'Mëneesul tàmbali woy wi. Jéemaat.', download: 'Yeb ngir déglu ci biti internet', downloaded: 'Yeb nañu ko', removeDownload: 'Dindi ci telefon', downloading: 'Mi ngi yeb…', downloadError: 'Yeb bi antuwul. Jéemaat.' }
+    : { recorded: 'CHANSON ENREGISTRÉE', progress: 'Progression de la chanson', back: 'Reculer de dix secondes', forward: 'Avancer de dix secondes', pause: 'Mettre la chanson en pause', listen: 'Écouter la chanson', loading: 'Chargement…', error: 'La chanson ne peut pas être chargée. Vérifiez la connexion Internet puis réessayez.', retry: 'Réessayer', pauseButton: 'Ⅱ Pause', playbackError: 'La lecture n’a pas pu démarrer. Réessayez.', download: 'Télécharger pour écouter hors connexion', downloaded: 'Disponible hors connexion', removeDownload: 'Supprimer le téléchargement', downloading: 'Téléchargement…', downloadError: 'Le téléchargement a échoué. Vérifiez la connexion et réessayez.' };
 
   const handlePlaybackToggle = async () => {
     setPlaybackSetupError(false);
@@ -107,6 +153,13 @@ export default function AudioPlayerCard({ title, source, coverUrl, language, uiL
           <Text style={styles.skipText}>+10 s</Text>
         </Pressable>
       </View>
+      {contentId && !reviewMode ? <View style={styles.offlineBox}>
+        <Pressable accessibilityRole="button" accessibilityLabel={offlineUri ? copy.removeDownload : copy.download} accessibilityState={{ disabled: downloading }} disabled={downloading} onPress={() => { void handleOfflineAction(); }} style={[styles.offlineButton, downloading && styles.disabled]}>
+          <Text style={styles.offlineButtonText}>{downloading ? copy.downloading : offlineUri ? `✓ ${copy.downloaded} · ${formatBytes(offlineSize)}` : `↓ ${copy.download}`}</Text>
+        </Pressable>
+        {offlineUri ? <Text style={styles.offlineHint}>{uiLanguage === 'wo' ? 'Woy wi ngi ci telefon bi. Mën nga ko déglu te amul internet.' : 'Fichier conservé sur cet appareil. Le téléchargement utilise de l’espace de stockage.'}</Text> : null}
+        {offlineError ? <Text accessibilityRole="alert" style={styles.errorNote}>{copy.downloadError}</Text> : null}
+      </View> : null}
       {playbackSetupError ? <Text accessibilityRole="alert" style={styles.errorNote}>{copy.playbackError}</Text> : null}
       {loadTimedOut && !status.isLoaded ? (
         <View style={styles.errorBox}>
@@ -141,6 +194,10 @@ const styles = StyleSheet.create({
   skipText: { color: '#173B32', fontWeight: '900' },
   play: { flex: 1, minHeight: 64, minWidth: 148, alignItems: 'center', justifyContent: 'center', backgroundColor: '#176B50', borderRadius: 20, paddingHorizontal: 12, elevation: 3 },
   playText: { color: '#FFFFFF', fontWeight: '900', fontSize: 15, letterSpacing: 0.2 },
+  offlineBox: { marginTop: 12, gap: 7 },
+  offlineButton: { minHeight: 48, borderRadius: 14, backgroundColor: '#E8F5E8', borderWidth: 1, borderColor: '#CDE4D0', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 10 },
+  offlineButtonText: { color: '#176B50', fontWeight: '900', fontSize: 13, textAlign: 'center' },
+  offlineHint: { color: '#687B72', fontSize: 11, lineHeight: 16 },
   reviewNote: { color: '#687B72', fontSize: 12, lineHeight: 18, marginTop: 12 },
   errorBox: { marginTop: 12, gap: 8 },
   errorNote: { color: '#A12D22', backgroundColor: '#FFF0ED', borderRadius: 12, padding: 10, fontSize: 12, lineHeight: 17 },
