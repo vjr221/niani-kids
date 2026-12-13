@@ -45,13 +45,14 @@ Le catalogue mobile reprend les fiches chansons publiées sur WordPress. Les mas
 - Les activités sont prévues avec un adulte; adapter le matériel à l'âge et ne jamais laisser un tout-petit sans surveillance.
 - Avant publication : valider les traductions wolof, les liens externes, la politique de confidentialité et le parcours Google Play Families.
 
-
 ## Build Android sans EAS
 Le workflow `.github/workflows/android-gradle-apk.yml` construit l'APK avec Expo Prebuild et Gradle, vérifie sa signature et publie l'APK ainsi que son SHA-256 dans une GitHub Release. La signature debug Gradle convient aux tests et à l'installation directe, mais pas à la publication Google Play.
-
 
 ## Version 1.5.0 — préparation
 - Version Android : `1.5.0` (versionCode `6`).
 - Cette branche prépare les métadonnées de publication et ajoute un contrôle automatique de cohérence des versions.
 - Les paroles et fichiers audio ne sont pas remplacés sans correspondance éditoriale vérifiée avec la fiche WordPress et le master validé.
 - La sortie APK reste conditionnée au succès de la CI et à la disponibilité des secrets de signature Android privés.
+
+## Préparation 1.7.0
+Voir [la checklist de préparation et de validation 1.7.0](docs/release-1.7.0-readiness.md). La version et le versionCode ne seront augmentés qu'après intégration des changements fonctionnels et validation CI.
