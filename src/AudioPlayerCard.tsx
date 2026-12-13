@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 
 type Props = {
   title: string;
@@ -23,6 +23,7 @@ export default function AudioPlayerCard({ title, source, coverUrl, language, uiL
   const status = useAudioPlayerStatus(player);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const [playbackSetupError, setPlaybackSetupError] = useState(false);
   useEffect(() => {
     setLoadTimedOut(false);
     if (status.isLoaded) return;
@@ -33,8 +34,29 @@ export default function AudioPlayerCard({ title, source, coverUrl, language, uiL
   const current = Math.min(duration, Math.max(0, status.currentTime || 0));
   const progress = duration > 0 ? (current / duration) * 100 : 0;
   const copy = uiLanguage === 'wo'
-    ? { recorded: 'WOY BU ÑU ENREGISTRE', progress: 'Yoonu woy bi', back: 'Delluwaat ci 10 sekond', forward: 'Dem kanam ci 10 sekond', pause: 'Taxawal tuuti woy bi', listen: 'Déglu woy bi', loading: 'Mi ngi yeb', error: 'Woy wi mënees koo yeb. Seetal internet bi te jéemaat.', retry: 'Jéemaat', pauseButton: 'Ⅱ Taxawal' }
-    : { recorded: 'CHANSON ENREGISTRÉE', progress: 'Progression de la chanson', back: 'Reculer de dix secondes', forward: 'Avancer de dix secondes', pause: 'Mettre la chanson en pause', listen: 'Écouter la chanson', loading: 'Chargement…', error: 'La chanson ne peut pas être chargée. Vérifiez la connexion Internet puis réessayez.', retry: 'Réessayer', pauseButton: 'Ⅱ Pause' };
+    ? { recorded: 'WOY BU ÑU ENREGISTRE', progress: 'Yoonu woy bi', back: 'Delluwaat ci 10 sekond', forward: 'Dem kanam ci 10 sekond', pause: 'Taxawal tuuti woy bi', listen: 'Déglu woy bi', loading: 'Mi ngi yeb', error: 'Woy wi mënees koo yeb. Seetal internet bi te jéemaat.', retry: 'Jéemaat', pauseButton: 'Ⅱ Taxawal', playbackError: 'Mëneesul tàmbali woy wi. Jéemaat.' }
+    : { recorded: 'CHANSON ENREGISTRÉE', progress: 'Progression de la chanson', back: 'Reculer de dix secondes', forward: 'Avancer de dix secondes', pause: 'Mettre la chanson en pause', listen: 'Écouter la chanson', loading: 'Chargement…', error: 'La chanson ne peut pas être chargée. Vérifiez la connexion Internet puis réessayez.', retry: 'Réessayer', pauseButton: 'Ⅱ Pause', playbackError: 'La lecture n’a pas pu démarrer. Réessayez.' };
+
+  const handlePlaybackToggle = async () => {
+    setPlaybackSetupError(false);
+    if (status.playing) {
+      player.pause();
+      return;
+    }
+    try {
+      // Songs are foreground-only: request audio focus so calls and other
+      // exclusive audio interruptions can pause playback on Android/iOS.
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        interruptionMode: 'doNotMix',
+        shouldPlayInBackground: false,
+      });
+      if (status.didJustFinish) await player.seekTo(0);
+      player.play();
+    } catch {
+      setPlaybackSetupError(true);
+    }
+  };
 
   return (
     <View style={styles.card} accessibilityLabel={`${reviewMode ? 'Préécoute de contrôle non publiée' : copy.recorded} : ${title}`}>
@@ -70,7 +92,7 @@ export default function AudioPlayerCard({ title, source, coverUrl, language, uiL
           accessibilityLabel={status.playing ? copy.pause : copy.listen}
           accessibilityState={{ disabled: !status.isLoaded }}
           disabled={!status.isLoaded}
-          onPress={() => { if (status.playing) { player.pause(); } else if (status.didJustFinish) { void player.seekTo(0).then(() => player.play()); } else { player.play(); } }}
+          onPress={() => { void handlePlaybackToggle(); }}
           style={[styles.play, !status.isLoaded && styles.disabled]}
         >
           <Text style={styles.playText}>{status.playing ? copy.pauseButton : status.isLoaded ? `▶ ${copy.listen}` : copy.loading}</Text>
@@ -85,6 +107,7 @@ export default function AudioPlayerCard({ title, source, coverUrl, language, uiL
           <Text style={styles.skipText}>+10 s</Text>
         </Pressable>
       </View>
+      {playbackSetupError ? <Text accessibilityRole="alert" style={styles.errorNote}>{copy.playbackError}</Text> : null}
       {loadTimedOut && !status.isLoaded ? (
         <View style={styles.errorBox}>
           <Text accessibilityRole="alert" style={styles.errorNote}>{copy.error}</Text>
