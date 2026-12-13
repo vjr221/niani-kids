@@ -622,7 +622,7 @@ function AppContent() {
           <Text style={s.readerTitle}>{selectedItem.title}</Text>
           <Text style={s.readerSubtitle}>{selectedItem.subtitle}</Text>
           {selectedItem.lyrics&&isAudioReady(getAudioTrack(selectedItem.id)) ? <>
-            <AudioPlayerCard key={selectedItem.id} title={selectedItem.title} source={getAudioTrack(selectedItem.id)?.assetPath ?? ''} coverUrl={getAudioTrack(selectedItem.id)?.coverUrl} language={selectedItem.language} uiLanguage={lang} />
+            <AudioPlayerCard key={selectedItem.id} contentId={selectedItem.id} title={selectedItem.title} source={getAudioTrack(selectedItem.id)?.assetPath ?? ''} coverUrl={getAudioTrack(selectedItem.id)?.coverUrl} language={selectedItem.language} uiLanguage={lang} />
             {getAudioTrack(selectedItem.id)?.alternateSources?.filter(v=>v.reviewStatus==='approved'&&v.languageReviewed&&v.rightsConfirmed).map((version,index)=><View key={version.title} style={{marginTop:12}}><Text style={{fontSize:14,fontWeight:'800',color:C.ink,marginBottom:6}}>{version.title}</Text><AudioPlayerCard key={version.title} title={version.title} source={version.sourceUrl} coverUrl={getAudioTrack(selectedItem.id)?.coverUrl} language={selectedItem.language} uiLanguage={lang}/></View>)}
           </> : null}
           {selectedItem.lyrics&&!isAudioReady(getAudioTrack(selectedItem.id)) ? <View style={s.readerNotice}><Text style={s.readerNotice}>{lang==='fr'?'🎵 Enregistrement musical en préparation. Tu peux écouter le texte avec la synthèse vocale ci-dessous.':'🎵 Woy bu dëgg-dëgg mi ngi ci waajal. Mën nga déglu mbind mi ak baat bu ordinatëër ci suuf.'}</Text></View> : null}
