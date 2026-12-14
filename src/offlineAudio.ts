@@ -83,7 +83,8 @@ export async function downloadOfflineAudio(contentId: string, sourceUrl: string,
   try {
     const downloaded = await File.downloadFileAsync(sourceUrl, destination, { idempotent: true });
     if (!downloaded.exists || downloaded.size <= 0) throw new Error('Downloaded audio file is empty.');
-    removeObsoleteCopies(contentId, downloaded.name);
+    // File.downloadFileAsync returns a download result; use the known destination name.
+    removeObsoleteCopies(contentId, destination.name);
     return { uri: downloaded.uri, size: downloaded.size };
   } catch (error) {
     if (destination.exists) destination.delete();
