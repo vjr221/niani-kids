@@ -7,6 +7,7 @@ type Props = {
   title: string;
   contentId?: string;
   source: string;
+  sourceVersion?: string;
   coverUrl?: string;
   language: 'FR' | 'WO' | 'FR + WO';
   uiLanguage?: 'fr' | 'wo';
@@ -20,7 +21,7 @@ const formatTime = (seconds: number) => {
 };
 
 /** Published playback requires approval; reviewMode is reserved for the parent-gated QA panel. */
-export default function AudioPlayerCard({ title, contentId, source, coverUrl, language, uiLanguage = 'fr', reviewMode = false }: Props) {
+export default function AudioPlayerCard({ title, contentId, source, sourceVersion, coverUrl, language, uiLanguage = 'fr', reviewMode = false }: Props) {
   const player = useAudioPlayer(source, { updateInterval: 500 });
   const status = useAudioPlayerStatus(player);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
@@ -41,7 +42,7 @@ export default function AudioPlayerCard({ title, contentId, source, coverUrl, la
     setOfflineUri(null);
     setOfflineSize(0);
     if (!contentId || reviewMode) return () => { active = false; };
-    getOfflineAudioFile(contentId, source).then((file) => {
+    getOfflineAudioFile(contentId, source, sourceVersion).then((file) => {
       if (!active) return;
       if (file) {
         setOfflineUri(file.uri);
@@ -50,7 +51,7 @@ export default function AudioPlayerCard({ title, contentId, source, coverUrl, la
       }
     }).catch(() => {});
     return () => { active = false; };
-  }, [contentId, source, reviewMode, player]);
+  }, [contentId, source, sourceVersion, reviewMode, player]);
 
   const handleOfflineAction = async () => {
     if (!contentId || downloading) return;
@@ -58,12 +59,12 @@ export default function AudioPlayerCard({ title, contentId, source, coverUrl, la
     setOfflineError(false);
     try {
       if (offlineUri) {
-        await deleteOfflineAudio(contentId, source);
+        await deleteOfflineAudio(contentId, source, sourceVersion);
         setOfflineUri(null);
         setOfflineSize(0);
         player.replace(source);
       } else {
-        const file = await downloadOfflineAudio(contentId, source);
+        const file = await downloadOfflineAudio(contentId, source, sourceVersion);
         setOfflineUri(file.uri);
         setOfflineSize(file.size);
         player.replace(file.uri);
