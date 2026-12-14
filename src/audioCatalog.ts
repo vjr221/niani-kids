@@ -6,7 +6,7 @@
 import type { ContentItem } from './content';
 export type AudioReviewStatus = 'needs-identification' | 'needs-editorial-review' | 'approved';
 export type AudioAlternateRecord = { title: string; sourceUrl: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean };
-export type AudioTrackRecord = { durationSeconds?: number; contentId: ContentItem['id']; attachmentId?: number; masterWavAttachmentId?: number; sourceUrl?: string; assetPath?: string; coverUrl?: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean; notes: string; alternateSources?: AudioAlternateRecord[] };
+export type AudioTrackRecord = { sourceVersion?: string; durationSeconds?: number; contentId: ContentItem['id']; attachmentId?: number; masterWavAttachmentId?: number; sourceUrl?: string; assetPath?: string; coverUrl?: string; reviewStatus: AudioReviewStatus; languageReviewed: boolean; rightsConfirmed: boolean; notes: string; alternateSources?: AudioAlternateRecord[] };
 const approved = (contentId: ContentItem['id'], attachmentId: number, url: string, coverFile: string): AudioTrackRecord => ({
   contentId, attachmentId, sourceUrl: url, assetPath: url, coverUrl: `https://nianikids.com/wp-content/uploads/2026/11/${coverFile}`,
   reviewStatus: 'approved', languageReviewed: true, rightsConfirmed: true,
