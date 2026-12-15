@@ -18,8 +18,6 @@ jobs:
           node-version: 20.19.4
       - name: Regenerate lockfile for reviewed security overrides
         run: npm install --package-lock-only --ignore-scripts
-      - name: Apply non-breaking npm security fixes to the lockfile
-        run: npm audit fix --package-lock-only
       - name: Install exactly from refreshed lockfile
         run: npm ci
       - name: Verify Expo compatibility
