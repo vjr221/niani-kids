@@ -55,8 +55,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies from the committed lockfile
+        run: npm ci
       - name: Check Expo dependency compatibility
         run: npx expo install --check
       - name: TypeScript
@@ -78,10 +78,20 @@ jobs:
       - name: Build installable Android preview APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleRelease
-      - name: Upload Android preview artifact
+      - name: Verify Android preview APK signature and checksum
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" > "$APK.sha256"
+      - name: Upload Android preview artifact and checksum
         uses: actions/upload-artifact@v4
         with:
           name: niani-kids-android-preview-${{ github.sha }}
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/apk/release/app-release.apk.sha256
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
