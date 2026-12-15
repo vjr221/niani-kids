@@ -6,7 +6,7 @@ on:
       - security/patch-cross-spawn-node-forge
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lock-refresh:
@@ -34,6 +34,16 @@ jobs:
           node scripts/validate-audio-catalog.mjs
       - name: Export Android bundle
         run: npx expo export --platform android
+      - name: Commit the verified lockfile on the isolated branch
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(security): refresh npm lockfile [skip ci]"
+            git push
+          fi
       - name: Generate npm audit reports
         if: always()
         run: |
