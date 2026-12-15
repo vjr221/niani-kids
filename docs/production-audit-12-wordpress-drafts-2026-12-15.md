@@ -6,7 +6,7 @@ Statut : registre de décision éditoriale et de préproduction ; aucun master n
 
 ## Principes de décision
 
-- Conserver les titres et identifiants WordPress existants ; ne pas attribuer de nouveaux NK-XXX avant rapprochement avec le registre éditorial officiel.
+- Conserver les titres et identifiants WordPress existants. La série NK-055 à NK-086 a été rapprochée du CPT WordPress en direct et confirmée dans la section de vérification ci-dessous ; ne pas réattribuer ces identifiants.
 - Réutiliser un morceau déjà produit lorsqu'il couvre réellement le même objectif pédagogique ; éviter les chansons jumelles.
 - Une note d'écoute assistée est un filtre de présélection, pas une validation humaine finale.
 - Les versions Wolof nécessitent une relecture par un locuteur compétent avant publication.
@@ -53,7 +53,7 @@ Statut : registre de décision éditoriale et de préproduction ; aucun master n
 
 - La bibliothèque personnelle Suno et la liste des favoris ont été consultées ; l'absence de correspondance exacte n'exclut pas l'existence d'un fichier local ou d'un master stocké ailleurs.
 - Les notes d'écoute sont des aides de présélection et ne remplacent ni l'écoute éditoriale, ni la relecture linguistique, ni le contrôle des fichiers WAV/MP3.
-- Les identifiants NK-XXX ne sont volontairement pas attribués dans ce document : ils doivent être confirmés depuis le registre maître et les fiches WordPress existantes.
+- Les identifiants NK-055 à NK-086 sont confirmés par les titres et slugs du CPT WordPress. Les brouillons 516 à 527 restent à raccorder au registre NK définitif, sans leur attribuer de nouveaux numéros par supposition.
 
 
 ## Vérification WordPress en direct — 15 décembre 2026
