@@ -51,3 +51,5 @@ jobs:
             /tmp/niani-npm-audit-production.json
           if-no-files-found: error
           retention-days: 7
+
+# Trigger isolated lockfile regeneration and compatibility checks.
