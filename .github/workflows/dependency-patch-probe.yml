@@ -18,6 +18,8 @@ jobs:
           node-version: 20.19.4
       - name: Regenerate lockfile for reviewed security overrides
         run: npm install --package-lock-only --ignore-scripts
+      - name: Apply non-breaking npm security fixes to the lockfile
+        run: npm audit fix --package-lock-only
       - name: Install exactly from refreshed lockfile
         run: npm ci
       - name: Verify Expo compatibility
@@ -39,7 +41,8 @@ jobs:
         run: |
           npm audit --json > /tmp/niani-npm-audit.json || true
           npm audit --omit=dev --json > /tmp/niani-npm-audit-production.json || true
-          node -e "const a=require('/tmp/niani-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities,null,2))"
+          node -e "const a=require('/tmp/niani-npm-audit.json'); console.log('ALL DEPENDENCIES',JSON.stringify(a.metadata?.vulnerabilities)); console.log(Object.entries(a.vulnerabilities||{}).filter(([n,v])=>['critical','high'].includes(v.severity)).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable})))"
+          node -e "const a=require('/tmp/niani-npm-audit-production.json'); console.log('PRODUCTION ONLY',JSON.stringify(a.metadata?.vulnerabilities)); console.log(Object.entries(a.vulnerabilities||{}).filter(([n,v])=>['critical','high'].includes(v.severity)).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable})))"
       - name: Upload refreshed lockfile and audit reports
         if: always()
         uses: actions/upload-artifact@v4
