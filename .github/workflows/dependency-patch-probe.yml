@@ -56,3 +56,5 @@ jobs:
           retention-days: 7
 
 # Trigger isolated lockfile regeneration and compatibility checks.
+
+# Re-run compatible lockfile patch probe.
