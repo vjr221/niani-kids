@@ -32,7 +32,7 @@ Le catalogue mobile reprend les fiches chansons publiées sur WordPress. Les mas
 - Vérifier le parcours des liens externes, les règles Google Play Families et les obligations applicables aux applications pour enfants.
 - Tester avec des enfants uniquement sous supervision et sans collecter de données personnelles.
 - Configurer EAS Build et les secrets nécessaires pour produire un APK/AAB signé.
-- Le workflow actuel valide le code et exporte le bundle Android; il ne publie pas encore d'APK signé.
+- Le pipeline actuel construit et vérifie un APK signé avec la clé de debug Gradle, puis publie l’APK et son empreinte SHA-256 dans GitHub Releases. Cette signature convient aux tests et à l’installation directe, mais pas à Google Play ; une clé de production distincte sera nécessaire pour le Play Store.
 
 ## Chaînes
 - YouTube: https://www.youtube.com/@nianikids
