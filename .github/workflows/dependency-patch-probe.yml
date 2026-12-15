@@ -58,3 +58,5 @@ jobs:
 # Re-run compatible lockfile patch probe.
 
 # Run the targeted patch compatibility test.
+
+# Test patched WebSocket dependency on the supported Node runtime.
