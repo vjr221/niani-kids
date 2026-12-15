@@ -9,7 +9,7 @@
 - Favoris enregistrés sur l'appareil.
 - Espace Parents avec accès aux chaînes officielles.
 - Interface français/wolof; les paroles publiées suivent les fiches WordPress, et les champs wolof restent soumis à validation éditoriale.
-- GitHub Actions pour contrôle TypeScript et export Android.
+- GitHub Actions pour les contrôles TypeScript et qualité, la construction Android et la publication d’APK de prévisualisation.
 
 ## Démarrer
 ```bash
@@ -35,7 +35,7 @@ Le catalogue mobile reprend les fiches chansons publiées sur WordPress. Les mas
 - Le workflow actuel valide le code et exporte le bundle Android; il ne publie pas encore d'APK signé.
 
 ## Chaînes
-- YouTube: https://www.youtube.com/@NianiKids
+- YouTube: https://www.youtube.com/@nianikids
 - TikTok: https://www.tiktok.com/@niani.kids
 
 ## Accessibilité et validation
@@ -48,11 +48,12 @@ Le catalogue mobile reprend les fiches chansons publiées sur WordPress. Les mas
 ## Build Android sans EAS
 Le workflow `.github/workflows/android-gradle-apk.yml` construit l'APK avec Expo Prebuild et Gradle, vérifie sa signature et publie l'APK ainsi que son SHA-256 dans une GitHub Release. La signature debug Gradle convient aux tests et à l'installation directe, mais pas à la publication Google Play.
 
-## Version 1.5.0 — préparation
-- Version Android : `1.5.0` (versionCode `6`).
-- Cette branche prépare les métadonnées de publication et ajoute un contrôle automatique de cohérence des versions.
+## Version Android disponible : 1.6.0
+- Version Android : `1.6.0` (versionCode `7`).
+- Dernière release : [Niani Kids Android v1.6.0](https://github.com/vjr221/niani-kids/releases/tag/android-v1.6.0-604e535).
+- APK direct : environ 76,7 Mo ; empreinte SHA-256 publiée avec l’APK dans la release.
+- La signature actuelle est une signature de debug destinée à l’installation directe et aux tests ; elle ne remplace pas une clé de signature de production pour Google Play.
 - Les paroles et fichiers audio ne sont pas remplacés sans correspondance éditoriale vérifiée avec la fiche WordPress et le master validé.
-- La sortie APK reste conditionnée au succès de la CI et à la disponibilité des secrets de signature Android privés.
 
 ## Préparation 1.7.0
 Voir [la checklist de préparation et de validation 1.7.0](docs/release-1.7.0-readiness.md). La version et le versionCode ne seront augmentés qu'après intégration des changements fonctionnels et validation CI.
