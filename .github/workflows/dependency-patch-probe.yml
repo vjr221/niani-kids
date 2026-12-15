@@ -56,3 +56,5 @@ jobs:
 # Trigger isolated lockfile regeneration and compatibility checks.
 
 # Re-run compatible lockfile patch probe.
+
+# Run the targeted patch compatibility test.
