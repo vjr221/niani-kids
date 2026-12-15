@@ -1,0 +1,53 @@
+name: Niani Kids - dependency patch probe
+
+on:
+  push:
+    branches:
+      - security/patch-cross-spawn-node-forge
+
+permissions:
+  contents: read
+
+jobs:
+  lock-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.4
+      - name: Regenerate lockfile for reviewed security overrides
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install exactly from refreshed lockfile
+        run: npm ci
+      - name: Verify Expo compatibility
+        run: npx expo install --check
+      - name: Verify TypeScript
+        run: npx tsc --noEmit
+      - name: Verify app validators
+        run: |
+          node scripts/validate-release-metadata.mjs
+          node scripts/validate-translations.mjs
+          node scripts/validate-content.mjs
+          node scripts/audit-wolof-content.mjs
+          node scripts/audit-wolof-program.mjs
+          node scripts/validate-audio-catalog.mjs
+      - name: Export Android bundle
+        run: npx expo export --platform android
+      - name: Generate npm audit reports
+        if: always()
+        run: |
+          npm audit --json > /tmp/niani-npm-audit.json || true
+          npm audit --omit=dev --json > /tmp/niani-npm-audit-production.json || true
+          node -e "const a=require('/tmp/niani-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities,null,2))"
+      - name: Upload refreshed lockfile and audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-patch-probe-${{ github.sha }}
+          path: |
+            package-lock.json
+            /tmp/niani-npm-audit.json
+            /tmp/niani-npm-audit-production.json
+          if-no-files-found: error
+          retention-days: 7
