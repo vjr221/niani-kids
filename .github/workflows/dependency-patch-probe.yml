@@ -6,7 +6,7 @@ on:
       - security/patch-cross-spawn-node-forge
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   lock-refresh:
@@ -16,9 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Regenerate lockfile for reviewed security overrides
-        run: npm install --package-lock-only --ignore-scripts
-      - name: Install exactly from refreshed lockfile
+      - name: Verify lockfile is reproducible
+        run: npm install --package-lock-only --ignore-scripts && git diff --exit-code -- package-lock.json
+      - name: Install exactly from lockfile
         run: npm ci
       - name: Verify Expo compatibility
         run: npx expo install --check
@@ -34,16 +34,6 @@ jobs:
           node scripts/validate-audio-catalog.mjs
       - name: Export Android bundle
         run: npx expo export --platform android
-      - name: Commit the verified lockfile on the isolated branch
-        if: success()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(security): refresh npm lockfile [skip ci]"
-            git push
-          fi
       - name: Generate npm audit reports
         if: always()
         run: |
@@ -62,13 +52,3 @@ jobs:
             /tmp/niani-npm-audit-production.json
           if-no-files-found: error
           retention-days: 7
-
-# Trigger isolated lockfile regeneration and compatibility checks.
-
-# Re-run compatible lockfile patch probe.
-
-# Run the targeted patch compatibility test.
-
-# Test patched WebSocket dependency on the supported Node runtime.
-
-# Validate Metro with its compatible image-size dependency.
