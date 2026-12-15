@@ -60,3 +60,5 @@ jobs:
 # Run the targeted patch compatibility test.
 
 # Test patched WebSocket dependency on the supported Node runtime.
+
+# Validate Metro with its compatible image-size dependency.
