@@ -54,3 +54,55 @@ Statut : registre de décision éditoriale et de préproduction ; aucun master n
 - La bibliothèque personnelle Suno et la liste des favoris ont été consultées ; l'absence de correspondance exacte n'exclut pas l'existence d'un fichier local ou d'un master stocké ailleurs.
 - Les notes d'écoute sont des aides de présélection et ne remplacent ni l'écoute éditoriale, ni la relecture linguistique, ni le contrôle des fichiers WAV/MP3.
 - Les identifiants NK-XXX ne sont volontairement pas attribués dans ce document : ils doivent être confirmés depuis le registre maître et les fiches WordPress existantes.
+
+
+## Vérification WordPress en direct — 15 décembre 2026
+
+La connexion WP-CLI a confirmé les titres et identifiants directement dans le CPT public `chanson`. Les slugs NK-055 à NK-086 correspondent bien aux titres ci-dessous ; cette série est confirmée dans WordPress.
+
+| ID WordPress | Identifiant éditorial | Titre |
+|---:|---|---|
+| 1085 | NK-055 | Benn, ñaar, ñett ! |
+| 1086 | NK-056 | La pirogue de Samba |
+| 1087 | NK-057 | Je n’ai plus peur du noir |
+| 1088 | NK-058 | Grrr ! Je suis fâché ! |
+| 1089 | NK-059 | Les oiseaux du Sénégal |
+| 1090 | NK-060 | Le petit marché de Bobo |
+| 1091 | NK-061 | La pluie fait tam-tam |
+| 1092 | NK-062 | Le petit facteur du village |
+| 1093 | NK-063 | Je partage avec mes amis |
+| 1094 | NK-064 | Le jardin de Mamie |
+| 1095 | NK-065 | Les métiers qui nous aident |
+| 1096 | NK-066 | Le vent joue avec les feuilles |
+| 1097 | NK-067 | Mon corps a besoin de repos |
+| 1098 | NK-068 | Suñu àll bi |
+| 1099 | NK-069 | Dimbali sama xarit |
+| 1100 | NK-070 | Sama kër, sama kër |
+| 1101 | NK-071 | La ronde des instruments |
+| 1102 | NK-072 | Mon corps m’appartient |
+| 1103 | NK-073 | Le petit cuisinier prépare le thiéré |
+| 1104 | NK-074 | Je découvre les saisons et le temps qu’il fait |
+| 1105 | NK-075 | La fusée de Samba |
+| 1106 | NK-076 | Mes cinq sens en fête |
+| 1107 | NK-077 | Le monde est plein de couleurs différentes |
+| 1108 | NK-078 | Sama bopp, sama yaram |
+| 1109 | NK-079 | Ensemble, on est plus forts |
+| 1110 | NK-080 | La danse des petits pieds |
+| 1111 | NK-081 | Awa et le château des rêves |
+| 1112 | NK-082 | Suñu réew, suñu cosaan |
+| 1113 | NK-083 | Je peux dire ce que je ressens |
+| 1114 | NK-084 | Samba fait le tour du monde |
+| 1115 | NK-085 | Suñu mbokk yi |
+| 1116 | NK-086 | Le petit train des découvertes |
+
+### Brouillons WordPress confirmés
+
+Les 12 brouillons du lot ont les identifiants WordPress suivants : Dodo, petit baobab (516), Mes petits doigts (517), Coucou, c’est moi ! (518), Le bain de Bobo (519), Les cris de la savane (520), Mon corps, mon cœur (521), La pluie de l’hivernage (522), L’alphabet du baobab (523), Comptons jusqu’à 20 (524), Les métiers du village (525), Les 14 régions en chanson (526), La mangrove, notre trésor (527). Ils restent à raccorder au registre NK officiel, sans attribution spéculative.
+
+« Ya Rassoul Allah » (ID 975) et « Ramadan, le mois béni » (ID 987) sont conservés en brouillon conformément à la consigne éditoriale.
+
+### Application de la règle de publication Ramadan
+
+« Salam, Salam ! » (ID 954) a été trouvé publié alors que cette chanson est consacrée au Ramadan. Son statut a été repassé en brouillon le 15 décembre 2026. Le connecteur WordPress a ensuite renvoyé une erreur 409 ; le statut après modification n’a donc pas pu être relu dans cette session. Aucune suppression n’a été effectuée.
+
+La page publique « Application Niani Kids » (ID 90) présente déjà la version Android 1.6.0, le lien GitHub officiel et l’empreinte SHA-256 de l’APK.
