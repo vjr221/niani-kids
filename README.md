@@ -11,6 +11,9 @@
 - Interface français/wolof; les paroles publiées suivent les fiches WordPress, et les champs wolof restent soumis à validation éditoriale.
 - GitHub Actions pour les contrôles TypeScript et qualité, la construction Android et la publication d’APK de prévisualisation.
 
+## Environnement Node.js
+La branche de correction des dépendances requiert Node.js 22 ou supérieur, notamment pour utiliser `tar` 8.0.2 qui corrige les avis de sécurité récents. Utiliser Node.js 22 LTS pour installer les dépendances, lancer Expo et exécuter les builds locaux.
+
 ## Démarrer
 ```bash
 npm install

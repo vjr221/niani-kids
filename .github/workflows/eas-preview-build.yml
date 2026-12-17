@@ -1,0 +1,29 @@
+name: Niani Kids - EAS Android preview build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - name: Require Expo authentication
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Configure the EXPO_TOKEN repository secret before starting an EAS preview build."
+            exit 1
+          fi
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Start Android internal preview build
+        run: npx eas-cli@28.4.1 build --platform android --profile preview --non-interactive --no-wait --json
