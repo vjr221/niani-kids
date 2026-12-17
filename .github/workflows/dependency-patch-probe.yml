@@ -14,6 +14,8 @@ permissions:
 jobs:
   lock-refresh:
     runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,12 +38,10 @@ jobs:
           node scripts/audit-wolof-program.mjs
           node scripts/validate-audio-catalog.mjs
       - name: Validate EAS Android preview configuration
-        if: ${{ secrets.EXPO_TOKEN != '' }}
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        if: ${{ env.EXPO_TOKEN != '' }}
         run: npx eas-cli@latest config --platform android --profile preview --json --non-interactive
       - name: Report unavailable EAS authentication
-        if: ${{ secrets.EXPO_TOKEN == '' }}
+        if: ${{ env.EXPO_TOKEN == '' }}
         run: echo "::notice::EAS config validation skipped because the EXPO_TOKEN repository secret is not configured."
       - name: Export Android bundle
         run: npx expo export --platform android
