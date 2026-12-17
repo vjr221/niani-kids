@@ -91,10 +91,15 @@ function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
   const additions: ContentItem[] = [];
   for (const record of records) {
     if (!record.content_id || HIDDEN_LEGACY_CONTENT_IDS.has(record.content_id)) continue;
-    if (favoriteContentMap.has(record.content_id)) continue;
+
     const lyrics = cleanRemoteLyrics(record.lyrics ?? '');
-    if (!lyrics) continue;
-    const item: ContentItem = {
+    const existing = favoriteContentMap.get(record.content_id);
+    if (!existing && !lyrics) continue;
+
+    // WordPress is authoritative for every published song, including entries
+    // already present in the bundled offline catalogue. Keep local fallback
+    // text when a remote field is empty, but refresh available metadata/media.
+    const item: ContentItem = existing ?? {
       id: record.content_id,
       title: decodeRemoteText(record.title?.trim() || 'Nouvelle chanson Niani Kids'),
       subtitle: record.excerpt?.trim() || 'Une nouvelle chanson à découvrir en famille.',
@@ -104,26 +109,39 @@ function applyWordPressSongCatalog(records: WordPressSongRecord[]): void {
       language: 'FR',
       featured: false,
       lyrics,
-      imageUrl: record.image_url || undefined,
     };
-    additions.push(item);
-    favoriteContentMap.set(item.id, item);
-    remoteContentIds.add(item.id);
+    item.title = decodeRemoteText(record.title?.trim() || item.title);
+    item.subtitle = record.excerpt?.trim() || item.subtitle;
+    if (record.themes?.length) item.category = remoteCategory(record.themes);
+    if (lyrics) item.lyrics = lyrics;
+    if (record.duration_seconds && record.duration_seconds > 0) item.duration = formatRemoteDuration(record.duration_seconds);
+    if (record.image_url) item.imageUrl = record.image_url;
 
-    // The public WordPress API only returns audio_url when the audio is validated
-    // and rights are confirmed. Language review is an additional playback gate.
-    if (record.audio_url && record.language_reviewed && !audioCatalog.some(track => track.contentId === item.id)) {
-      audioCatalog.push({
+    if (!existing) {
+      additions.push(item);
+      favoriteContentMap.set(item.id, item);
+      remoteContentIds.add(item.id);
+    }
+
+    // The public API exposes audio_url only after WordPress approval and rights
+    // confirmation. Keep language review as a separate playback safeguard.
+    const audioIndex = audioCatalog.findIndex(track => track.contentId === item.id);
+    if (record.audio_url && record.language_reviewed) {
+      const currentTrack = audioIndex >= 0 ? audioCatalog[audioIndex] : undefined;
+      const syncedTrack = {
+        ...(currentTrack ?? {}),
         contentId: item.id,
         sourceUrl: record.audio_url,
         assetPath: record.audio_url,
         sourceVersion: record.modified_at || record.audio_url,
-        coverUrl: record.image_url || undefined,
-        reviewStatus: 'approved',
+        coverUrl: record.image_url || currentTrack?.coverUrl,
+        reviewStatus: 'approved' as const,
         languageReviewed: true,
         rightsConfirmed: true,
-        notes: 'Audio publié par l’API Niani Kids après validation du fichier et confirmation des droits.',
-      });
+        notes: 'Audio synchronisé depuis la fiche WordPress publiée et autorisée.',
+      };
+      if (audioIndex >= 0) audioCatalog[audioIndex] = syncedTrack;
+      else audioCatalog.push(syncedTrack);
       remoteAudioContentIds.add(item.id);
     }
   }
