@@ -3,7 +3,10 @@ name: Niani Kids - dependency patch probe
 on:
   push:
     branches:
-      - security/patch-cross-spawn-node-forge
+      - security/dependency-overrides-node22
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
